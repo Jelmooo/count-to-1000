@@ -10,9 +10,16 @@ start();
 const ready = loadScript();
 window.__game = { state, player, world, THREE };
 
+let begun = false;
 async function begin(chapter) {
-  await ready;
+  // The Begin button keeps keyboard focus after the title fades, so Space or
+  // Enter would press it again and start a second story on top of the first.
+  if (begun) return;
+  begun = true;
   opts.subtitles = document.getElementById('opt-subs').checked;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  document.querySelectorAll('#title button, #title a, #title input').forEach(el => { el.tabIndex = -1; if ('disabled' in el) el.disabled = true; });
+  await ready;
   initAudio(); state.started = true; if (!state.auto) lock();
   document.getElementById('title').classList.add('off');
   try { await run(world, chapter); } catch (e) { console.error(e); state.error = String(e && e.stack || e); return; }
