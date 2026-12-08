@@ -22,7 +22,7 @@ state.onPause = p => { if (ctx) (p ? ctx.suspend() : ctx.resume()); if (currentV
 let currentVoice = null;
 const FALLBACK = { // Web Speech settings when no audio file is present
   lisa_vo: { pitch: 1.0, rate: 0.9 }, lisa: { pitch: 1.0, rate: 0.95 }, peter: { pitch: 0.7, rate: 0.95 },
-  layla: { pitch: 1.7, rate: 0.85 }, layla_true: { pitch: 1.7, rate: 0.8 }, psych: { pitch: 0.9, rate: 0.88 }, mother: { pitch: 0.8, rate: 0.95 },
+  layla: { pitch: 1.7, rate: 0.85 }, layla_true: { pitch: 1.7, rate: 0.8 }, psych: { pitch: 0.9, rate: 0.88 }, mother: { pitch: 0.8, rate: 0.95 }, officer: { pitch: 0.6, rate: 1 },
 };
 function showSub(who, text) {
   if (!opts.subtitles) return;
@@ -60,7 +60,7 @@ function speak(who, text) {
     if (!synth || !window.SpeechSynthesisUtterance) return setTimeout(resolve, est);
     const u = new SpeechSynthesisUtterance(text), f = FALLBACK[who] || {};
     const vs = synth.getVoices().filter(v => /^en/i.test(v.lang));
-    const male = who === 'peter';
+    const male = who === 'peter' || who === 'officer';
     u.voice = vs.find(v => male ? /male|daniel|george|david|james/i.test(v.name) && !/female/i.test(v.name) : /female|samantha|kate|serena|zira|susan|karen/i.test(v.name)) || vs[0] || null;
     u.pitch = f.pitch || 1; u.rate = f.rate || 1;
     let done = false; const fin = () => { if (!done) { done = true; resolve(); } };
@@ -176,6 +176,11 @@ export function sfx(name) {
     const s = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
     s.buffer = noiseBuffer(0.4); f.type = 'highpass'; f.frequency.value = 3000;
     env(g, t, 0.05, 0.12, 0.3); s.connect(f); f.connect(g); g.connect(master); s.start(t);
+  } else if (name === 'ring') {
+    for (let i = 0; i < 2; i++) for (let k = 0; k < 6; k++) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), tt = t + i * 0.9 + k * 0.07;
+      o.type = 'sine'; o.frequency.value = k % 2 ? 1320 : 1100; env(g, tt, 0.005, 0.06, 0.06); o.connect(g); g.connect(master); o.start(tt); o.stop(tt + 0.09);
+    }
   } else if (name === 'ignition') {
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sawtooth';
     o.frequency.setValueAtTime(30, t); o.frequency.linearRampToValueAtTime(75, t + 0.7);

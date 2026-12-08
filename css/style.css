@@ -74,3 +74,12 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 #title .keys, #title .chapters, #title .opt { font: 12px system-ui, sans-serif; letter-spacing: .08em; opacity: .5; margin-top: 30px; display: block; }
 #title .chapters a { margin: 0 6px; cursor: pointer; text-decoration: underline; }
 #title .chapters a:hover { opacity: 1; color: #fff; }
+#paper { background: #f6f4ee; font-size: 16px; line-height: 1.5; transform: translate(-50%, -50%) rotate(-1deg); }
+#paper .missing { font: 800 34px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; color: #b3261e; text-align: center; margin: 0 0 14px; }
+#paper .photo { height: 150px; margin: 0 auto 14px; width: 130px; background: linear-gradient(#cfd4d8, #aab0b6); position: relative; overflow: hidden; }
+#paper .photo::before { content: ""; position: absolute; left: 35px; top: 26px; width: 60px; height: 60px; border-radius: 50%; background: #e2c4a8; box-shadow: 0 -14px 0 6px #4a3626; }
+#paper .photo::after { content: ""; position: absolute; left: 15px; top: 84px; width: 100px; height: 90px; border-radius: 40px 40px 0 0; background: #d9b23a; }
+#paper .facts { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; text-align: center; }
+#paper .hand { font-family: "Comic Sans MS", "Bradley Hand", "Segoe Print", cursive; font-size: 19px; line-height: 1.9; color: #24427a;
+  background: repeating-linear-gradient(transparent 0 35px, #9db4d6 35px 36px); padding: 2px 6px; }
+#paper .tally { font: 15px/1.25 ui-monospace, Menlo, monospace; letter-spacing: 1px; color: #3a3a3a; word-break: break-all; }

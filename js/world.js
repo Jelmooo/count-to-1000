@@ -181,6 +181,13 @@ export function buildWorld() {
   box(G.group, 0.09, 0.07, 0.22, 2.55, 0.035, 0.45, 0x7a3a2e); box(G.group, 0.09, 0.07, 0.22, 2.68, 0.035, 0.45, 0x7a3a2e);
   W.shoesHot = hot(G.group, 2.62, 0.15, 0.45, 0.5, 0.4, 0.5);
   W.drawingHot = hot(G.group, 6.5, 0.85, 5.5, 0.45, 0.3, 0.35);
+  // box of missing-child flyers in the hall, height marks on the kitchen doorframe, album, phone
+  box(G.group, 0.5, 0.3, 0.36, 2.68, 0.15, 3.3, 0x9a8055); box(G.group, 0.44, 0.02, 0.3, 2.68, 0.305, 3.3, 0xf1efe8); collider(G, 2.4, 3.1, 2.94, 3.5);
+  W.flyersHot = hot(G.group, 2.68, 0.35, 3.3, 0.6, 0.6, 0.5);
+  [0.82, 0.9, 0.98, 1.06, 1.22].forEach((y, i) => box(G.group, 0.02, 0.006, i === 4 ? 0.12 : 0.08, 2.93, y, 4.9, 0x3a3530));
+  W.marksHot = hot(G.group, 2.9, 1.05, 4.9, 0.2, 0.7, 0.3);
+  box(G.group, 0.34, 0.05, 0.26, 7.25, 0.45, 1.95, 0x5a2f2a); W.albumHot = hot(G.group, 7.25, 0.5, 1.95, 0.45, 0.3, 0.4);
+  W.phone = box(G.group, 0.075, 0.012, 0.15, 7.7, 0.946, 7.5, 0x101114); W.phoneHot = hot(G.group, 7.7, 1.0, 7.5, 0.4, 0.4, 0.5);
   W.envelopeHot = hot(G.group, 1.45, 0.2, 0.6, 0.6, 0.5, 0.6);
 
   // ------------------------------------------------ upstairs
@@ -206,6 +213,12 @@ export function buildWorld() {
     const hd = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), m); hd.position.y = 0.15; W.rabbit.add(hd);
     [-1, 1].forEach(s => { const e = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.12, 3, 6), m); e.position.set(s * 0.03, 0.27, 0); e.rotation.z = -s * 0.15; W.rabbit.add(e); }); }
   W.rabbit.visible = false; scene.add(W.rabbit);
+  table(U, 7.75, 2.68, 0.9, 0.5, 0.66, 0xe9e6df); box(U.group, 0.22, 0.012, 0.3, 7.7, 0.69, 2.66, 0x4a6a8a);
+  W.deskHot = hot(U.group, 7.75, 0.75, 2.68, 0.8, 0.4, 0.5);
+  W.pillowHot = hot(U.group, 9.55, 0.6, 0.75, 0.5, 0.4, 0.7);
+  W.scarf = box(U.group, 0.3, 0.03, 0.14, 9.3, 0.5, 0.95, 0x8a8d92); W.scarf.visible = false;
+  W.shoebox = box(U.group, 0.32, 0.12, 0.2, 8.5, 0.07, 1.36, 0x6a5a4a); W.boxHot = hot(U.group, 8.5, 0.15, 1.4, 0.6, 0.4, 0.4);
+  W.hairHot = hot(U.group, 7.7, 0.55, 1.75, 0.6, 1.0, 0.6);
   W.rabbitHot = hot(U.group, 9.7, 1.55, 2.2, 0.5, 0.6, 0.6);
   const ch = chair(U, 5.7, 0.7, 90, 0xe9e6df);
   W.clothes = new THREE.Group(); [0x8a3d3a, 0x44506a, 0xd8d2c4, 0x56705c].forEach((c, i) => box(W.clothes, 0.3, 0.035, 0.26, 0, 0.49 + i * 0.037, 0, c)); W.clothes.position.set(5.7, 0, 0.7); U.group.add(W.clothes);

@@ -1,7 +1,7 @@
 // The whole game, top to bottom, as one long async sequence per chapter.
 import { THREE, camera, player, state, teleport, interactable, clearInteractables, everyFrame, keys, setForced, activeArea, areas, angDiff } from './engine.js';
 import { say, bed, bedOff, allBedsOff, ticking, heartbeat, sfx, enginePitch } from './audio.js';
-import { fade, cut, card, objective, proof, strike, proofs, resetProofs, choice, mood, letter, clockText, moodState } from './ui.js';
+import { fade, cut, card, objective, proof, strike, proofs, resetProofs, choice, mood, letter, paper, clockText, moodState } from './ui.js';
 import { pose, place, faceTo } from './world.js';
 
 let W; const A = () => state.auto;
@@ -40,7 +40,7 @@ function free(height = 1.62, speed = 2.1) { Object.assign(player, { canMove: tru
 function seated(height, yawDeg, dy = 0.8, dp = 0.5, pitch = 0) { Object.assign(player, { canMove: false, canLook: true, height, sens: 1, force: null, yaw: yawDeg * Math.PI / 180, pitch, limit: { yaw: yawDeg * Math.PI / 180, pitch, dy, dp } }); }
 function hideCast() { [W.girl, W.small, W.peter, W.mother, W.psych].forEach(f => { f.visible = false; pose(f, 'stand'); }); W.rabbit.visible = false; }
 function door(open, instant) { const a = W.doorPivot.rotation.y, b = open === true ? 1.75 : open === false ? 0 : open; W.doorCollider.on = b < 1.2; return instant || A() ? (W.doorPivot.rotation.y = b, Promise.resolve()) : tween(900, t => { W.doorPivot.rotation.y = a + (b - a) * t; }); }
-function begin(n) { clearInteractables(); setForced(null); hideCast(); objective(''); clockText(''); letter(false); allBedsOff(0.5); heartbeat(0); ensureProofs(n); if (camera.children.includes(W.girl)) camera.remove(W.girl); }
+function begin(n) { clearInteractables(); setForced(null); hideCast(); objective(''); clockText(''); letter(false); paper(''); ringing = false; allBedsOff(0.5); heartbeat(0); ensureProofs(n); if (camera.children.includes(W.girl)) camera.remove(W.girl); }
 
 const GREY = { outdoor: 0x8d9296, vignette: 0.55, filter: 'saturate(0.3) contrast(1.05)', grade: ['#5f7fa8', 0.25], exposure: 1.25 };
 const PROOFS = {
@@ -52,35 +52,45 @@ const PROOFS = {
   rabbit: ['The rabbit stays on the shelf.', 'She did not think she was allowed to need him.'],
   shoes: ['Her shoes stand side by side.', 'So that there would be nothing to shout about.'],
   drawing: ['She colours inside the lines.', 'She drew the house she wanted to stay in.'],
+  album: ['In every photograph, Layla is crying. This one never does.', 'She had learned what the crying cost.'],
+  scar: ['The scar is there. Scars can be copied.', 'It was her scar.'],
+  door: ['She sits by the front door at night.', 'She was making sure I did not leave.'],
+  scarf: ['She took my scarf. She studies me.', 'She wanted something that smelled of me.'],
+  essay: ['“My mama is always there.” Someone taught her that.', 'She wrote what she wished for.'],
+  tallies: ['Pages of little lines, in rows of twenty-nine.', 'She was still counting.'],
   mama: ['She says “Mama” like a word in a foreign language.', 'She was not sure she was still allowed to.'],
   result: ['A result can be made to come out right.', 'It was right.'],
   oranges: ['She gave the newspaper story. She learned it.', 'She kept my secret.'],
 };
 const UPTO = { intro: [], day1: [], night1: ['mushrooms', 'watches'], day2: ['mushrooms', 'watches', 'sleeps'] };
-UPTO.day3 = [...UPTO.day2, 'laundry', 'bed', 'rabbit', 'mama']; UPTO.truth = [...UPTO.day3, 'result']; UPTO.day4 = UPTO.truth; UPTO.night4 = [...UPTO.truth, 'oranges'];
+UPTO.night2 = [...UPTO.day2, 'laundry', 'bed', 'rabbit', 'mama', 'scar']; UPTO.day3 = [...UPTO.night2, 'door']; UPTO.truth = [...UPTO.day3, 'scarf', 'essay', 'tallies', 'result']; UPTO.day4 = UPTO.truth; UPTO.night4 = [...UPTO.truth, 'oranges'];
 let first = true;
 function ensureProofs(ch) { if (!first) return; first = false; resetProofs(); UPTO[ch].forEach(k => proof(...PROOFS[k], true)); }
 function addProof(k) { if (!proofs.some(p => p.text === PROOFS[k][0])) proof(...PROOFS[k]); }
-const cold = () => Math.min(1, 0.1 + proofs.length * 0.09);
+const cold = () => Math.min(1, 0.1 + proofs.length * 0.06);
 
-// Free search: any three of five, in any order, on both floors.
+// Free search: find `need` of the clues, in any order. Clues can be on both floors.
 async function stairs(up) { await fade(true, 450); teleport(up ? 'up' : 'ground', up ? 1.8 : 1.9, up ? 4 : 2.7, up ? -90 : 0); await fade(false, 450); }
-function search(need = 3) {
-  const clues = [
-    [W.shoesHot, 'Look at her shoes', ['e_c_shoes'], 'shoes'], [W.drawingHot, 'Look at the drawing', ['e_c_drawing'], 'drawing'],
-    [W.clothesHot, 'Look at her laundry', ['e_d2_cried', 'e_d2_folds'], 'laundry'], [W.laylaBedHot, 'Look at her bed', ['e_c_bed'], 'bed'], [W.rabbitHot, 'Look at the rabbit', ['e_c_rabbit'], 'rabbit'],
-  ];
+const lines = (...ids) => async () => { for (const l of ids) await say(l); };
+async function read(html, ids) { sfx('paper'); paper(html); for (const l of ids) await say(l); await press('Put it down'); paper(''); }
+function hunt(title, clues, need, withStairs = false) {
   return new Promise(async res => {
-    let found = 0; const show = () => objective(`Find proof that she is not Layla  ${found}/${need}`); show();
-    if (A()) { for (const c of clues.slice(2)) { for (const l of c[2]) await say(l); addProof(c[3]); } objective(''); return res(); }
+    let found = 0; const show = () => objective(`${title}  ${found}/${need}`); show();
+    if (A()) { for (const c of clues.slice(0, need)) { await c.run(); if (c.proof) addProof(c.proof); } objective(''); return res(); }
     const its = [], all = on => its.forEach(i => (i.on = on));
-    const add = (obj, prompt, fn) => { const it = interactable(obj, prompt, async () => { all(false); await fn(it); if (found >= need) { its.forEach(i => i.remove()); objective(''); res(); } else all(true); }, 2.4); its.push(it); return it; };
-    clues.slice(0, 2).forEach(c => add(c[0], c[1], async it => { its.splice(its.indexOf(it), 1); it.remove(); for (const l of c[2]) await say(l); addProof(c[3]); found++; show(); }));
-    add(W.stairsUp, 'Go upstairs', () => stairs(true));
-    clues.slice(2).forEach(c => add(c[0], c[1], async it => { its.splice(its.indexOf(it), 1); it.remove(); for (const l of c[2]) await say(l); addProof(c[3]); found++; show(); }));
-    add(W.stairsDown, 'Go downstairs', () => stairs(false));
+    const add = (obj, prompt, fn) => { const it = interactable(obj, prompt, async () => { all(false); objective(''); await fn(it); if (found >= need) { its.forEach(i => i.remove()); res(); } else { show(); all(true); } }, 2.4); its.push(it); };
+    const clue = c => add(c.hot, c.prompt, async it => { its.splice(its.indexOf(it), 1); it.remove(); await c.run(); if (c.proof) addProof(c.proof); found++; });
+    clues.filter(c => !c.up).forEach(clue);
+    if (withStairs) add(W.stairsUp, 'Go upstairs', () => stairs(true));
+    clues.filter(c => c.up).forEach(clue);
+    if (withStairs) add(W.stairsDown, 'Go downstairs', () => stairs(false));
   });
 }
+let ringing = false;
+async function ring() { ringing = true; while (ringing) { sfx('ring'); await wait(2600); } }
+const FLYER = '<p class="missing">MISSING</p><div class="photo"></div><p class="facts"><b>Layla, 5 years old</b><br>Yellow raincoat, red boots<br>Last seen at the Saturday market</p>';
+const ESSAY = '<div class="hand">My family<br>My mama is called Lisa.<br>She is always there.<br>My papa is called Peter.<br>He reads to me.</div>';
+const TALLY = '<div class="tally">' + Array.from({ length: 13 }, () => '|'.repeat(29)).join('<br>') + '</div>';
 
 // =====================================================================
 const chapters = {
@@ -91,6 +101,18 @@ const chapters = {
 
   async day1() {
     begin('day1'); cut(true); await card('Day One', 'Four months after she came home');
+    W.plates.forEach(p => (p.visible = false)); W.food.forEach(f => (f.visible = false)); W.fork.visible = false; W.drawing.visible = false; W.ash.visible = false; W.blanket.visible = false; W.envelope.visible = false;
+    mood({ cold: cold(), on: [] }); bed('room', 0.14); ticking(0.012);
+    teleport('ground', 1.7, 1.6, 180, -10); free();
+    await fade(false, 2000);
+    await say('e_a_home');
+    objective('The box in the hall');
+    await use(W.flyersHot, 'Take out a flyer'); objective('');
+    await read(FLYER, ['e_a_flyers1', 'e_a_flyers2']);
+    objective('The kitchen doorframe');
+    await use(W.marksHot, 'Look at the pencil marks', 2.0); objective('');
+    await say('e_a_marks1'); await say('e_a_marks2'); sfx('thread'); await say('e_a_marks3', { gap: 900 }); await say('e_a_listen', { gap: 900 });
+    await fade(true); await card('Evening', '', 1600);
     const on = [W.kitchenLamp, W.hallLamp, W.livingLamp];
     mood({ dusk: true, cold: cold(), on }); bed('room', 0.14); ticking(0.012);
     teleport('ground', 5.3, 6.5, -150, -22); free();
@@ -165,7 +187,14 @@ const chapters = {
     W.up.group.add(W.rabbit); W.rabbit.position.set(9.84, 1.51, 2.2); W.rabbit.rotation.y = -Math.PI / 2;
     W.clothes.visible = true; W.brush.visible = true; W.drawing.visible = true; door(true, true);
     await say('e_c_start');
-    await search();
+    await hunt('Find proof that she is not Layla', [
+      { hot: W.shoesHot, prompt: 'Look at her shoes', run: lines('e_c_shoes'), proof: 'shoes' },
+      { hot: W.drawingHot, prompt: 'Look at the drawing', run: lines('e_c_drawing'), proof: 'drawing' },
+      { hot: W.albumHot, prompt: 'Open the photo album', run: lines('e_c_album1', 'e_c_album2'), proof: 'album' },
+      { up: true, hot: W.clothesHot, prompt: 'Look at her laundry', run: lines('e_d2_cried', 'e_d2_folds'), proof: 'laundry' },
+      { up: true, hot: W.laylaBedHot, prompt: 'Look at her bed', run: lines('e_c_bed'), proof: 'bed' },
+      { up: true, hot: W.rabbitHot, prompt: 'Look at the rabbit', run: lines('e_c_rabbit'), proof: 'rabbit' },
+    ], 3, true);
     await say('e_c_enough'); mood({ cold: cold(), on: [W.livingLamp] });
     // wherever you are, she is in the nearest doorway
     const spots = activeArea.name === 'up' ? [[6.5, 3.2], [3.4, 4.0]] : [[3.3, 5.6], [3.3, 1.6]];
@@ -203,9 +232,52 @@ const chapters = {
     await fade(false, 1500);
     await reach(6.4, 3.7, 1.3);
     await say('t_d2_reads', { volume: 0.6 }); await say('e_d2_thomas');
+    await door(true); pose(W.peter, 'stand'); place(W.peter, W.up, 6.5, 3.25, 0); faceTo(W.peter, player.x - 100, player.z);
+    await say('t_h_turn'); await say('e_h_asked');
+    await walk(W.peter, 6.5, 5.7, 1800); W.peter.visible = false;
+    place(W.girl, W.up, 7.7, 1.75, -90); pose(W.girl, 'sitlow'); W.girl.userData.hips.position.y = 0.3;
+    objective('Do her hair');
+    await use(W.hairHot, 'Sit down behind her', 2.6); objective('');
+    await fade(true, 400); teleport('up', 8.45, 1.75, 90); seated(1.0, 90, 0.5, 0.35, -0.42); await fade(false, 400);
+    const strokes = [['e_h_1'], ['e_h_2'], ['e_h_3'], ['e_h_scar1', 'e_h_scar2']];
+    for (const st of strokes) {
+      await press('Brush her hair'); sfx('paper');
+      const p0 = player.pitch; await tween(450, t => (player.pitch = p0 - 0.06 * Math.sin(t * Math.PI)));
+      for (const l of st) await say(l);
+    }
+    sfx('thread'); await say('e_h_scar3'); addProof('scar');
+    await wait(600); await say('n_h_thanks'); await say('e_h_out');
+    await fade(true, 800); pose(W.girl, 'lie'); place(W.girl, W.up, 8.32, 0.75, -90, 0.5);
+    teleport('up', 6.5, 4.2, 60, -5); free(); await fade(false, 800);
     objective('The bathroom');
     await use(W.brushHot, 'Take her toothbrush'); W.brush.visible = false; objective('');
     await say('e_d2_brush');
+    await fade(true);
+  },
+
+  async night2() {
+    begin('night2'); cut(true); await card('Night', '', 1800);
+    mood({ night: true, cold: cold(), on: [] }); bed('night', 0.16); ticking(0.02);
+    teleport('up', 8.3, 5.42, 90, 0); free(1.62, 1.6); door(true, true);
+    await fade(false, 2500); await say('e_m_awake');
+    objective('Go downstairs'); await use(W.stairsDown, 'Go downstairs'); objective('');
+    await fade(true, 500); teleport('ground', 1.9, 2.3, 0, -5);
+    place(W.girl, W.ground, 0.62, 3.95, 180); pose(W.girl, 'sitlow'); W.girl.userData.eyeMat.color.set(0x4a5058);
+    await fade(false, 900); await say('e_m_stairs');
+    await looking(headPos(W.girl), { hold: 0.5, timeout: 20, cond: () => player.x < 3.1 });
+    await say('e_m_what'); await turnHead(W.girl, 0.9, 600); await say('n_m_nothing'); await say('e_m_bed'); await say('n_m_yes');
+    pose(W.girl, 'stand'); W.girl.position.set(0.6, 0.4, 4.1); await walk(W.girl, 0.6, 7.4, 2600, 2.5); W.girl.visible = false;
+    await say('e_m_door'); addProof('door');
+    objective('Go back to bed'); await use(W.stairsUp, 'Go upstairs'); objective('');
+    await fade(true, 500); teleport('up', 1.8, 4, -90); door(false, true);
+    place(W.girl, W.up, 8.32, 0.75, -90, 0.5); pose(W.girl, 'lie');
+    await fade(false, 700);
+    await reach(6.5, 3.8, 1.2); await say('e_m_choice');
+    if (await choice(['Go in.', 'Go back to bed.'], 0) === 0) {
+      await fade(true, 600); door(true, true); teleport('up', 8.5, 1.9, 150); seated(1.5, 150, 0.5, 0.4, -0.5); await fade(false, 800);
+      await say('e_m_tuck1', { gap: 900 }); await say('e_m_tuck2', { gap: 1200 }); state.doubt = (state.doubt || 0) + 1;
+    } else { await say('e_m_go1', { gap: 900 }); await say('e_m_go2', { gap: 1200 }); }
+    W.girl.userData.eyeMat.color.set(0x1c1a18);
     await fade(true);
   },
 
@@ -231,14 +303,31 @@ const chapters = {
   async day3() {
     begin('day3'); cut(true); await card('Day Three', 'Tuesday');
     mood({ cold: cold(), on: [] }); bed('room', 0.14); ticking(0.018);
-    teleport('ground', 1.9, 2.7, 10, -20); free();
-    W.envelope.visible = true; W.ash.visible = false; W.flame.visible = false; W.blanket.visible = false; W.drawing.visible = false;
+    W.envelope.visible = false; W.ash.visible = false; W.flame.visible = false; W.blanket.visible = false; W.drawing.visible = false; W.scarf.visible = false; W.clothes.visible = true;
+    teleport('up', 1.8, 4, -90); free(); door(true, true);
     await fade(false, 2000);
+    await say('e_r_start');
+    objective('Her room'); await reach(7, 2.1, 1.3); objective(''); await say('e_r_guilt');
+    await hunt('Search her room', [
+      { up: true, hot: W.pillowHot, prompt: 'Lift the pillow', run: async () => { W.scarf.visible = true; await say('e_r_scarf1'); sfx('thread'); await say('e_r_scarf2'); }, proof: 'scarf' },
+      { up: true, hot: W.deskHot, prompt: 'Open her school book', run: () => read(ESSAY, ['e_r_essay1', 'e_r_essay2']), proof: 'essay' },
+      { up: true, hot: W.boxHot, prompt: 'Look under the bed', run: () => read(TALLY, ['e_r_box1', 'e_r_box2', 'e_r_box3']), proof: 'tallies' },
+    ], 3);
+    W.scarf.visible = false; await say('e_r_done'); mood({ cold: cold(), on: [] });
+    sfx('thud'); await wait(700); objective('The post');
+    await use(W.stairsDown, 'Go downstairs'); objective('');
+    await fade(true, 500); teleport('ground', 1.9, 2.7, 10, -20); W.envelope.visible = true; await fade(false, 500);
     await say('e_d3_tuesday');
     await use(W.envelopeHot, 'Pick up the envelope'); W.envelope.visible = false; sfx('paper');
     letter(true); await say('e_d3_result'); await press('Put it down'); letter(false);
     sfx('thread'); await say('e_d3_mistakes');
     addProof('result'); mood({ cold: cold(), on: [] });
+    ring(); objective('The phone');
+    await use(W.phoneHot, 'Answer'); ringing = false; objective(''); sfx('click');
+    await say('o_p_hello'); await say('o_p_woman'); await say('e_p_and');
+    await say('o_p_bench', { gap: 200 }); heartbeat(90, 0.4); await wait(2200);
+    await say('o_p_would'); await say('e_p_yes', { gap: 900 }); heartbeat(0);
+    await say('o_p_settling'); await say('e_p_perfect'); sfx('click'); await wait(900); await say('e_p_after');
     objective('Burn it');
     await use(W.drawerHot, 'Take the lighter'); sfx('click');
     await use(W.sinkHot, 'Burn the letter'); objective('');
@@ -265,6 +354,15 @@ const chapters = {
     teleport('ground', 3.7, 1.6, -80, -8); seated(1.62, -80, 0.6, 0.35);
     place(W.peter, W.ground, 6.35, 0.62, 90, 0.48); pose(W.peter, 'lie'); W.blanket.visible = true;
     await fade(false, 1500); await say('e_d3_couch'); await wait(1200); await fade(true);
+    // three in the morning: the argument with herself
+    mood({ night: true, cold: cold(), on: [W.kitchenLamp] }); W.drawing.visible = true;
+    teleport('ground', 6.5, 6.4, 0); seated(1.2, 0, 0.6, 0.35, -0.4);
+    await fade(false, 1500); await say('e_k_sit', { gap: 900 });
+    const doubt = async (opts, a, b) => { if (await choice(opts, 0) === 0) await say(a, { gap: 900 }); else { state.doubt = (state.doubt || 0) + 1; await b(); } };
+    await doubt(['It is not her.', 'What if it is her?'], 'e_k_1a', async () => { await say('e_k_1b', { gap: 0 }); sfx('snap'); await say('e_k_no', { gap: 1200 }); });
+    await doubt(['A mother knows her own child.', 'A mother would not need proof.'], 'e_k_2a', () => say('e_k_2b', { gap: 900 }));
+    await doubt(['Peter is blind with happiness.', 'Peter has never once doubted her.'], 'e_k_3a', () => say('e_k_3b', { gap: 900 }));
+    sfx('thread'); await say('e_k_end', { gap: 1500 }); W.drawing.visible = false; await fade(true);
     // morning
     hideCast(); W.blanket.visible = false; mood({ cold: cold(), on: [] }); bedOff('night'); bed('room', 0.14);
     teleport('ground', 4.5, 5.6, -100, -3); seated(1.62, -100, 0.7, 0.4);
@@ -388,7 +486,7 @@ const chapters = {
     await fade(false, 900);
     objective('Carry her to her bed');
     const vo = (async () => { await say('e_n4_lift', { gap: 900 }); await say('e_n4_proof', { gap: 600 }); await say('e_n4_watch'); })();
-    const strikes = (async () => { await wait(9000); for (let i = 0; i < proofs.length; i++) { strike(i); await wait(2700); } })();
+    const strikes = (async () => { await wait(6000); for (let i = 0; i < proofs.length; i++) { strike(i); await wait(1900); } })();
     await use(W.laylaBedHot, 'Lay her down', 2.6); objective('');
     await fade(true, 600);
     camera.remove(W.girl); W.girl.rotation.set(0, 0, 0); place(W.girl, W.up, 8.32, 0.75, -90, 0.5); pose(W.girl, 'lie');
@@ -415,7 +513,7 @@ const chapters = {
   },
 };
 
-const ORDER = ['intro', 'day1', 'night1', 'day2', 'day3', 'truth', 'day4', 'night4'];
+const ORDER = ['intro', 'day1', 'night1', 'day2', 'night2', 'day3', 'truth', 'day4', 'night4'];
 export async function run(world, from = 'intro') {
   W = world; state.world = world;
   for (let i = Math.max(0, ORDER.indexOf(from)); i < ORDER.length; i++) { state.chapter = ORDER[i]; await chapters[ORDER[i]](); }

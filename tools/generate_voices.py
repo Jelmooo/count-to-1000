@@ -21,6 +21,7 @@ CAST = {
     "layla_true": ("af_nicole", 0.82, 3.0, 2),
     "psych":     ("bf_isabella", 0.90, 0, 0),
     "mother":    ("bf_alice", 0.95, -1.5, 0),
+    "officer":   ("bm_lewis", 0.97, 0, 0),
 }
 
 def main():

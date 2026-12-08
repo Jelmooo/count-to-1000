@@ -5,7 +5,7 @@ and where it is still weak.
 
 ## Shape of the game
 
-About twenty minutes, linear, first person. Four days and nights in a Dutch terraced house, two playable memories of the
+About forty-five minutes, first person. Story beats alternate with free search phases. Four days and nights in a Dutch terraced house, two playable memories of the
 Saturday market, one ending and one hidden alternative.
 
 | Chapter | What you do | What it sets up |
@@ -17,6 +17,27 @@ Saturday market, one ending and one hidden alternative.
 | Day Three | The envelope: 99.99 %. Burn it in the sink. Peter finds the ash and sleeps on the couch. Then the market as it happened: put her on the bench, say the line, walk to the car, drive. | Proof 6. The truth, and the test that follows from it. |
 | Day Four | Peter leaves. Sit down opposite her and ask. She gives the oranges answer. | Proof 7. Relief. |
 | Night Four | You wake and cannot move. She tells you. Lift her, carry her, lay her down, and then one switch. | Everything. |
+
+## Second pass: longer, with search phases and Lisa's doubt
+
+The first playable ran about twenty minutes and was fully guided. The second pass adds roughly as much again, on three principles
+taken from games that do this well (Gone Home: every object tells you something about now; What Remains of Edith Finch: you advance
+by doing the thing yourself, and each chapter plays differently):
+
+- **Story, then play.** After a story beat the game lets go: "Find proof that she is not Layla 0/3" on Day Two (six clues across both
+  floors, any three), "Search her room 0/3" on Day Three. The objective text is Lisa's voice, not the game's. The player is recruited
+  into her project, which is what makes the last night land on them too.
+- **Every clue is true twice.** Each thing Lisa writes down has a second reading that the ending supplies: the scarf under the pillow,
+  the school essay ("My mama is always there"), the girl sitting by the front door at night, pages of tally marks in rows of
+  twenty-nine. The tally pages are the riskiest plant; they are found before the market memory, when the number means nothing.
+- **The doubt is played, not narrated.** Lisa is certain and appalled at herself in the same breath. She finds the scar she was looking
+  for and is disappointed. At her daughter's door at night you choose whether to go in. At three in the morning at the kitchen table
+  you choose, three times, between her certainty and her doubt; either way the other voice answers. That scene is why she needs the
+  test: she cannot live in between.
+
+New scenes: the box of missing-child flyers and the height marks (Day One), the photo album (Day Two search), brushing her hair
+(Day Two evening), Night Two on the stairs, searching her room and the inspector's phone call (Day Three), Night Three at the
+kitchen table. The inspector's call ("she claims she found her alone, on a bench") is new plot, placed just before the truth.
 
 ## Where the build follows the concept
 
