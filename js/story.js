@@ -349,9 +349,9 @@ const chapters = {
     await say('e_n4_pj', { gap: 900 });
     await say('n_n4_right', { gap: 1200 }); await say('e_n4_cant', { gap: 900 });
     await say('n_n4_told', { gap: 1800 });
-    await say('n_n4_count', { gap: 700 }); await say('n_n4_lady', { gap: 1500 });
+    await say('n_n4_count', { gap: 700 }); ticking(0); await say('n_n4_lady', { gap: 1500 });
     pose(W.girl, 'sleeves'); W.girl.userData.head.rotation.x = 0.45; await wait(900);
-    await say('n_n4_eat', { gap: 600 }); ticking(0); await wait(1200);
+    await say('n_n4_eat', { gap: 600 }); await wait(1200);
     await say('n_n4_stay', { gap: 2500 });
     await say('e_n4_prayed', { gap: 900 }); await say('e_n4_stranger', { gap: 1500 });
     mood({ night: true, cold: 0.5, on: [], vignette: 0.8 });
