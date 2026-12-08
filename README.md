@@ -71,6 +71,8 @@ browser version stays the source of the script. `setup_story.py` imports the pla
 Test without playing: `UnrealEditor.exe <project> /Game/CTT/Maps/L_World -game -windowed -CttAuto` runs the whole story
 at high speed, writes `Saved/ctt_run.log` and a screenshot per interaction in `Saved/ctt_shots`. `-CttStart=<chapter>`
 starts at a chapter. Needs VS 2022 Build Tools (MSVC 14.44), Windows SDK 22621 and the .NET Framework 4.8 SDK.
+`-CttWalk` instead of `-CttAuto` walks the player up and down the stairs with real movement input and logs
+`WALK OK` or `WALK FAIL` with the position where it got stuck.
 
 Not in the Unreal version yet: free search phases (they play in a fixed order), branching on choices, the denial ending,
 the car and office locations (those scenes play as voice over black), sound effects, poses and animation.

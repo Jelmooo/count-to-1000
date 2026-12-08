@@ -414,7 +414,7 @@ void ACttDirector::WalkTick(float Dt)
 {
 	static const FVector Route[] = {
 		FVector(220, 300, 100), FVector(150, 70, 100), FVector(65, 70, 100), FVector(65, 455, 380), FVector(300, 455, 380),
-		FVector(65, 455, 380), FVector(65, 70, 100), FVector(220, 300, 100) };
+		FVector(65, 455, 380), FVector(65, 70, 100), FVector(150, 70, 100), FVector(220, 300, 100) };
 	const int32 Count = UE_ARRAY_COUNT(Route);
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	APawn* Pawn = PC ? PC->GetPawn() : nullptr;

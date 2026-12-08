@@ -21,13 +21,14 @@ DOOR = (0, 2.1)
 box("Floor_Hall_Living", (10, 4, 0.1), (5, -2, -0.05), M["floor"], G)
 box("Floor_Hall_Back", (3, 4, 0.1), (1.5, -6, -0.05), M["floor"], G)
 box("Floor_Kitchen", (7, 4, 0.1), (6.5, -6, -0.05), M["tile"], G)
-# slab between storeys, with the stair void (game x 0..1.15, z 1.9..4.2): the stairs start by the front door
-# and climb towards the back, arriving on the landing
-box("Slab_A", (10, 1.9, SLAB), (5, -0.95, H + SLAB / 2), M["ceil"], C)
-box("Slab_B", (8.85, 2.3, SLAB), (1.15 + 8.85 / 2, -3.05, H + SLAB / 2), M["ceil"], C)
+# slab between storeys, with the stair void (game x 0..1.15, z 1.6..4.2): the stairs start by the front door
+# and climb towards the back, arriving on the landing. The void starts early enough for a 1.7 m body
+# that is already a few steps up (the walk test in the Unreal runtime checks this).
+box("Slab_A", (10, 1.6, SLAB), (5, -0.8, H + SLAB / 2), M["ceil"], C)
+box("Slab_B", (8.85, 2.6, SLAB), (1.15 + 8.85 / 2, -2.9, H + SLAB / 2), M["ceil"], C)
 box("Slab_C", (10, 3.8, SLAB), (5, -6.1, H + SLAB / 2), M["ceil"], C)
 # upper floor finish leaves that same void open, or nobody gets up the stairs
-box("Floor_Up_Front_Closet", (1.15, 1.9, 0.02), (0.575, -0.95, UP + 0.01), M["carpet"], U)
+box("Floor_Up_Front_Closet", (1.15, 1.6, 0.02), (0.575, -0.8, UP + 0.01), M["carpet"], U)
 box("Floor_Up_Front", (8.85, 3, 0.02), (1.15 + 8.85 / 2, -1.5, UP + 0.01), M["carpet"], U)
 box("Floor_Up_Landing", (8.85, 1.2, 0.02), (1.15 + 8.85 / 2, -3.6, UP + 0.01), M["carpet"], U)
 box("Floor_Up_Landing_Top", (10, 0.8, 0.02), (5, -4.6, UP + 0.01), M["carpet"], U)
@@ -55,7 +56,7 @@ wall("Wall_U_Bath_Left", 'z', 1.5, 0.12, 2.94, UP, M["wall"], U)
 wall("Wall_U_Study_Master", 'z', 5, 5.06, 7.88, UP, M["wall"], U)
 wall("Wall_U_Stairwell", 'z', 1.15, 5.06, 7.88, UP, M["wall"], U)
 wall("Wall_U_StairHead", 'z', 1.15, 0.12, 3.06, UP, M["wall"], U)      # side of the stairwell, upstairs
-wall("Wall_U_StairCloset", 'x', 1.9, 0.12, 1.09, UP, M["wall"], U)    # closes the stairwell towards the front
+wall("Wall_U_StairCloset", 'x', 1.6, 0.12, 1.09, UP, M["wall"], U)    # closes the stairwell towards the front
 
 # ---------------- frames, doors, windows
 T = M["trim"]
