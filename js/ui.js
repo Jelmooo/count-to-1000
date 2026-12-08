@@ -34,6 +34,7 @@ export function toast(label, html, ms = 4500) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), ms);
 }
 onKey(code => { if (code === 'Tab' && state.started) $('notebook').classList.toggle('on'); });
+export function paper(html) { $('paper-body').innerHTML = html || ''; $('paper').classList.toggle('on', !!html); }
 export function letter(on) { $('letter').classList.toggle('on', on); }
 
 // ---------- choices ----------
