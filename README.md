@@ -41,3 +41,10 @@ to the browser's speech synthesis.
 Test aids: `?auto=1` runs the whole story without input or waiting, `?speed=6` fast-forwards real play.
 
 Three.js (MIT) is vendored in `vendor/`.
+
+## Blender assets (for the Unreal version)
+
+`tools/blender/` builds the whole asset set procedurally in Blender 5.x (metres, Z up). Load `ctt_lib.py` into a text
+datablock named `ctt_lib`, then run in order: `build_house.py`, `build_props.py`, `build_market.py`, `export_all.py`.
+The export writes one FBX per prop (`SM_*`), plus the assembled `House.fbx` and `Market.fbx`. The layout matches the
+browser prototype: game `(x, z, height)` is Blender `(x, -z, height)`; the market sits 60 m to the side of the house.
