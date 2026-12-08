@@ -1,0 +1,3535 @@
+{
+"steps": [
+{
+"k": "chapter",
+"id": "intro"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "say",
+"id": "e_intro1",
+"who": "",
+"inner": true,
+"t": "My daughter was five when she disappeared, and eight when she came back.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_intro2",
+"who": "",
+"inner": true,
+"t": "Everyone calls it a miracle.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_intro3",
+"who": "",
+"inner": true,
+"t": "I am the only one who knows that the child in our house is not Layla.",
+"cast": {}
+},
+{
+"k": "chapter",
+"id": "day1"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "card",
+"t": "Day One",
+"s": "Four months after she came home",
+"ms": 2800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+170.0,
+160.0,
+100
+],
+"yaw": 90.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2000
+},
+{
+"k": "say",
+"id": "e_a_home",
+"who": "",
+"inner": true,
+"t": "She is at school. For six hours a day, the house is mine again.",
+"cast": {}
+},
+{
+"k": "objective",
+"t": "The box in the hall"
+},
+{
+"k": "use",
+"hot": "flyers",
+"t": "Take out a flyer",
+"cast": {}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "paper",
+"t": "MISSING\nLayla, 5 years old\nYellow raincoat, red boots\nLast seen at the Saturday market"
+},
+{
+"k": "say",
+"id": "e_a_flyers1",
+"who": "",
+"inner": true,
+"t": "Four thousand of these. I stapled them to every tree between here and the ring road.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_a_flyers2",
+"who": "",
+"inner": true,
+"t": "I know this face better than I know my own. That is how I know.",
+"cast": {}
+},
+{
+"k": "press",
+"t": "Put it down"
+},
+{
+"k": "paper",
+"t": ""
+},
+{
+"k": "objective",
+"t": "The kitchen doorframe"
+},
+{
+"k": "use",
+"hot": "marks",
+"t": "Look at the pencil marks",
+"cast": {}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_a_marks1",
+"who": "",
+"inner": true,
+"t": "Ninety-eight centimetres at four. A hundred and six at five. Then nothing, for three years.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_a_marks2",
+"who": "",
+"inner": true,
+"t": "Peter drew the new line the week she came back. Sixteen centimetres. I looked it up. It is possible.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_a_marks3",
+"who": "",
+"inner": true,
+"t": "Everything about her is possible. That is what makes it so clever.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_a_listen",
+"who": "",
+"inner": true,
+"t": "Listen to yourself, Lisa. Clever. She is eight years old.",
+"cast": {}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "card",
+"t": "Evening",
+"s": "",
+"ms": 1600
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+530.0,
+650.0,
+100
+],
+"yaw": 60.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2000
+},
+{
+"k": "objective",
+"t": "Finish the dinner"
+},
+{
+"k": "use",
+"hot": "pan",
+"t": "Stir the mushrooms",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_d1_cook",
+"who": "",
+"inner": true,
+"t": "Mushrooms. Layla gagged on them. She would cry the moment she smelled them.",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "t_d1_smell",
+"who": "Peter",
+"inner": false,
+"t": "That smells good. Layla, sweetheart, come and sit down.",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Serve her"
+},
+{
+"k": "use",
+"hot": "girlPlate",
+"t": "Serve her the mushrooms",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+],
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_d1_started",
+"who": "",
+"inner": true,
+"t": "It started with the mushrooms.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+],
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d1_eats",
+"who": "",
+"inner": true,
+"t": "This girl cleared her plate. She laid her fork down straight.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+],
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_d1_leave",
+"who": "The girl",
+"inner": false,
+"t": "May I leave the table, please?",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+],
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "t_d1_ofcourse",
+"who": "Peter",
+"inner": false,
+"t": "Of course you may.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+],
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "note",
+"t": "She ate the mushrooms. Layla would have cried at the smell."
+},
+{
+"k": "say",
+"id": "e_d1_say",
+"who": "Lisa",
+"inner": false,
+"t": "She ate them, Peter. All of them.",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "t_d1_changed",
+"who": "Peter",
+"inner": false,
+"t": "She has been gone for three years, Lisa. Of course she's changed.",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d1_opposite",
+"who": "",
+"inner": true,
+"t": "But children do not change into their opposite.",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Clear the table"
+},
+{
+"k": "use",
+"hot": "table",
+"t": "Clear the plates",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "use",
+"hot": "sink",
+"t": "Leave them in the sink",
+"cast": {
+"peter": [
+750.0,
+580.0,
+0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Go upstairs"
+},
+{
+"k": "reach",
+"up": true,
+"t": "Go upstairs"
+},
+{
+"k": "note",
+"t": "She watches me. When I look, she looks away."
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "chapter",
+"id": "night1"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "card",
+"t": "Night",
+"s": "",
+"ms": 1800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+650.0,
+445.0,
+380
+],
+"yaw": -90.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2500
+},
+{
+"k": "say",
+"id": "e_n1_noor",
+"who": "",
+"inner": true,
+"t": "Layla slept with her door open and the landing light on. Even then, she called for me three times a night.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Look in on her"
+},
+{
+"k": "use",
+"hot": "door",
+"t": "Open her door",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_n1_shut",
+"who": "",
+"inner": true,
+"t": "This girl shuts the door herself.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 900
+},
+{
+"k": "say",
+"id": "e_n1_dark",
+"who": "",
+"inner": true,
+"t": "On her back, in the pitch dark. Eyes open. Perfectly still.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "note",
+"t": "She sleeps with the door shut, in the dark. She never calls."
+},
+{
+"k": "objective",
+"t": "Go back to bed"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "chapter",
+"id": "day2"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "card",
+"t": "Day Two",
+"s": "",
+"ms": 2800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+460.0,
+250.0,
+100
+],
+"yaw": -15.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2000
+},
+{
+"k": "say",
+"id": "m_d2_rabbit",
+"who": "Lisa's mother",
+"inner": false,
+"t": "Look what Grandma found in the attic. Mister Rabbit! You remember Mister Rabbit, don't you, darling?",
+"cast": {
+"girl": [
+630.0,
+145.0,
+0,
+-150.1
+],
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_d2_thanks",
+"who": "The girl",
+"inner": false,
+"t": "Yes, Grandma. Thank you.",
+"cast": {
+"girl": [
+630.0,
+145.0,
+0,
+-150.1
+],
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 500
+},
+{
+"k": "say",
+"id": "m_d2_miracle",
+"who": "Lisa's mother",
+"inner": false,
+"t": "It's a miracle, Lisa. That is what it is. A miracle.",
+"cast": {
+"girl": [
+630.0,
+145.0,
+0,
+-150.1
+],
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_c_start",
+"who": "",
+"inner": true,
+"t": "Somewhere in this house there is proof. Something she got wrong.",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Find proof that she is not Layla  0/3"
+},
+{
+"k": "objective",
+"t": "Find proof that she is not Layla"
+},
+{
+"k": "use",
+"hot": "shoes",
+"t": "Look at her shoes",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_c_shoes",
+"who": "",
+"inner": true,
+"t": "Her shoes, side by side under her coat. Layla kicked hers off wherever she happened to be standing.",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "Her shoes stand side by side."
+},
+{
+"k": "use",
+"hot": "drawing",
+"t": "Look at the drawing",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_c_drawing",
+"who": "",
+"inner": true,
+"t": "A drawing. Every colour inside the lines. Layla scribbled until the paper tore.",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "She colours inside the lines."
+},
+{
+"k": "use",
+"hot": "album",
+"t": "Open the photo album",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_c_album1",
+"who": "",
+"inner": true,
+"t": "Her fourth birthday. She is crying in every picture. The candles were too bright. The cake was the wrong pink.",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_c_album2",
+"who": "",
+"inner": true,
+"t": "I go looking for my daughter, and all I find is the crying. What does that say about her? What does it say about me?",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "In every photograph, Layla is crying. This one never does."
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_c_enough",
+"who": "",
+"inner": true,
+"t": "It is all here. Anyone could see it, if they wanted to look.",
+"cast": {
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_d2_mama",
+"who": "The girl",
+"inner": false,
+"t": "Mama? Grandma is leaving now.",
+"cast": {
+"girl": [
+330.0,
+560.0,
+0,
+-157.0
+],
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d2_mama",
+"who": "",
+"inner": true,
+"t": "She says Mama the way you pronounce a word in a language you have only just begun to learn.",
+"cast": {
+"girl": [
+330.0,
+560.0,
+0,
+-157.0
+],
+"mother": [
+675.0,
+72.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "She says “Mama” like a word in a foreign language."
+},
+{
+"k": "wait",
+"ms": 600
+},
+{
+"k": "wait",
+"ms": 800
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "card",
+"t": "That week",
+"s": "Dr. Vermeer, two o’clock",
+"ms": 2200
+},
+{
+"k": "teleport",
+"dark": true,
+"place": "office"
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1500
+},
+{
+"k": "say",
+"id": "p_d2_tell",
+"who": "Dr. Vermeer",
+"inner": false,
+"t": "Take me back to that Saturday, Lisa. Only what you remember.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_d2_hundred",
+"who": "Lisa",
+"inner": false,
+"t": "The Saturday market. The fruit stall. I have told it a hundred times.",
+"cast": {}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 350
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+8000,
+1525.0,
+100
+],
+"yaw": -90.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 500
+},
+{
+"k": "objective",
+"t": "Pay for the oranges"
+},
+{
+"k": "use",
+"hot": "oranges",
+"t": "Pay for the oranges",
+"cast": {
+"small": [
+8260.0,
+1642.0,
+0,
+-0.0
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_f1_turn",
+"who": "Lisa",
+"inner": false,
+"t": "I turned around to pay for the oranges.",
+"cast": {
+"small": [
+8260.0,
+1642.0,
+0,
+-0.0
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 4200
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "objective",
+"t": "Turn around"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "wait",
+"ms": 1400
+},
+{
+"k": "say",
+"id": "e_f1_ten",
+"who": "Lisa",
+"inner": false,
+"t": "Ten seconds. And she was gone.",
+"cast": {
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 500
+},
+{
+"k": "teleport",
+"dark": true,
+"place": "office"
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 500
+},
+{
+"k": "say",
+"id": "p_d2_grief",
+"who": "Dr. Vermeer",
+"inner": false,
+"t": "What you are describing is grief. You are mourning the five-year-old you lost. The child who came home is eight. That takes time.",
+"cast": {}
+},
+{
+"k": "press",
+"t": "Nod"
+},
+{
+"k": "say",
+"id": "e_d2_nod",
+"who": "",
+"inner": true,
+"t": "I nod. I have had three years to learn how to nod.",
+"cast": {}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "card",
+"t": "Evening",
+"s": "",
+"ms": 1600
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+180.0,
+400,
+380
+],
+"yaw": -0.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1500
+},
+{
+"k": "say",
+"id": "t_d2_reads",
+"who": "Peter",
+"inner": false,
+"t": "And the little bear found his way home. All by himself.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+],
+"peter": [
+860.0,
+175.0,
+280,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "e_d2_thomas",
+"who": "",
+"inner": true,
+"t": "Peter cries with happiness when he reads to her.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+],
+"peter": [
+860.0,
+175.0,
+280,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "t_h_turn",
+"who": "Peter",
+"inner": false,
+"t": "She asked if you would do her hair tonight. Go on. She asked for you.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+],
+"peter": [
+650.0,
+325.0,
+280,
+80.8
+]
+}
+},
+{
+"k": "say",
+"id": "e_h_asked",
+"who": "",
+"inner": true,
+"t": "She did not ask. Peter wants it so badly that he hears things.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+],
+"peter": [
+650.0,
+325.0,
+280,
+80.8
+]
+}
+},
+{
+"k": "objective",
+"t": "Do her hair"
+},
+{
+"k": "use",
+"hot": "hair",
+"t": "Sit down behind her",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 400
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+845.0,
+175.0,
+380
+],
+"yaw": -180.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 400
+},
+{
+"k": "press",
+"t": "Brush her hair"
+},
+{
+"k": "say",
+"id": "e_h_1",
+"who": "",
+"inner": true,
+"t": "Layla screamed when I came near her with a brush. I had to hold her down.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "press",
+"t": "Brush her hair"
+},
+{
+"k": "say",
+"id": "e_h_2",
+"who": "",
+"inner": true,
+"t": "This one sits like a child in a photograph. She does not even lean away.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "press",
+"t": "Brush her hair"
+},
+{
+"k": "say",
+"id": "e_h_3",
+"who": "",
+"inner": true,
+"t": "And I am being gentle. I notice it. My hands still know how to do this.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "press",
+"t": "Brush her hair"
+},
+{
+"k": "say",
+"id": "e_h_scar1",
+"who": "",
+"inner": true,
+"t": "Behind the left ear. The swing, when she was three. Four stitches.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_h_scar2",
+"who": "",
+"inner": true,
+"t": "I was looking for it. And when I found it, I was disappointed. What kind of mother is disappointed?",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_h_scar3",
+"who": "",
+"inner": true,
+"t": "A scar is only skin. Skin can be cut. Whoever did this was thorough.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "note",
+"t": "The scar is there. Scars can be copied."
+},
+{
+"k": "wait",
+"ms": 600
+},
+{
+"k": "say",
+"id": "n_h_thanks",
+"who": "The girl",
+"inner": false,
+"t": "Thank you, Mama.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_h_out",
+"who": "",
+"inner": true,
+"t": "I left before she could turn around.",
+"cast": {
+"girl": [
+770.0,
+175.0,
+280,
+90.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+650.0,
+420.0,
+380
+],
+"yaw": -150.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 800
+},
+{
+"k": "objective",
+"t": "The bathroom"
+},
+{
+"k": "use",
+"hot": "brush",
+"t": "Take her toothbrush",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_d2_brush",
+"who": "",
+"inner": true,
+"t": "Her toothbrush. And one hair of my own.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "chapter",
+"id": "night2"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "card",
+"t": "Night",
+"s": "",
+"ms": 1800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+830.0,
+542.0,
+380
+],
+"yaw": -180.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2500
+},
+{
+"k": "say",
+"id": "e_m_awake",
+"who": "",
+"inner": true,
+"t": "I do not sleep much. I lie still and listen to the house.",
+"cast": {}
+},
+{
+"k": "objective",
+"t": "Go downstairs"
+},
+{
+"k": "reach",
+"up": false,
+"t": "Go downstairs"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 500
+},
+{
+"k": "fade",
+"on": false,
+"ms": 900
+},
+{
+"k": "say",
+"id": "e_m_stairs",
+"who": "",
+"inner": true,
+"t": "There was someone on the stairs.",
+"cast": {
+"girl": [
+62.0,
+395.0,
+0,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "e_m_what",
+"who": "Lisa",
+"inner": false,
+"t": "What are you doing down here?",
+"cast": {
+"girl": [
+62.0,
+395.0,
+0,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "n_m_nothing",
+"who": "The girl",
+"inner": false,
+"t": "Nothing, Mama. I was just sitting.",
+"cast": {
+"girl": [
+62.0,
+395.0,
+0,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "e_m_bed",
+"who": "Lisa",
+"inner": false,
+"t": "Go back to bed.",
+"cast": {
+"girl": [
+62.0,
+395.0,
+0,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "n_m_yes",
+"who": "The girl",
+"inner": false,
+"t": "Yes, Mama.",
+"cast": {
+"girl": [
+62.0,
+395.0,
+0,
+-179.9
+]
+}
+},
+{
+"k": "say",
+"id": "e_m_door",
+"who": "",
+"inner": true,
+"t": "Facing the front door. In the dark. Waiting for someone, or listening for them. Whoever sent her.",
+"cast": {}
+},
+{
+"k": "note",
+"t": "She sits by the front door at night."
+},
+{
+"k": "objective",
+"t": "Go back to bed"
+},
+{
+"k": "reach",
+"up": true,
+"t": "Go upstairs"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 500
+},
+{
+"k": "fade",
+"on": false,
+"ms": 700
+},
+{
+"k": "say",
+"id": "e_m_choice",
+"who": "",
+"inner": true,
+"t": "Her door is closed again. A mother would go in. A mother would tuck her in.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "choice",
+"opts": [
+"Go in.",
+"Go back to bed."
+],
+"pick": 0
+},
+{
+"k": "fade",
+"on": true,
+"ms": 600
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+850.0,
+190.0,
+380
+],
+"yaw": 120.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 800
+},
+{
+"k": "say",
+"id": "e_m_tuck1",
+"who": "",
+"inner": true,
+"t": "She was lying exactly as before. I pulled the blanket up to her chin. She held her breath until I let go.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_m_tuck2",
+"who": "",
+"inner": true,
+"t": "So did I.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "chapter",
+"id": "day3"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "card",
+"t": "Day Three",
+"s": "Tuesday",
+"ms": 2800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+180.0,
+400,
+380
+],
+"yaw": -0.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2000
+},
+{
+"k": "say",
+"id": "e_r_start",
+"who": "",
+"inner": true,
+"t": "Peter has taken her swimming. One hour. If she has brought anything into this house, it is in that room.",
+"cast": {}
+},
+{
+"k": "objective",
+"t": "Her room"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_r_guilt",
+"who": "",
+"inner": true,
+"t": "I am searching a child's bedroom. I know how that sounds. I know.",
+"cast": {}
+},
+{
+"k": "objective",
+"t": "Search her room  0/3"
+},
+{
+"k": "objective",
+"t": "Search her room"
+},
+{
+"k": "use",
+"hot": "pillow",
+"t": "Lift the pillow",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_r_scarf1",
+"who": "",
+"inner": true,
+"t": "My scarf. The grey one. I have been looking for it since October.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_r_scarf2",
+"who": "",
+"inner": true,
+"t": "She takes things of mine. She keeps them close. She is studying me.",
+"cast": {}
+},
+{
+"k": "note",
+"t": "She took my scarf. She studies me."
+},
+{
+"k": "use",
+"hot": "desk",
+"t": "Open her school book",
+"cast": {}
+},
+{
+"k": "paper",
+"t": "My family\nMy mama is called Lisa.\nShe is always there.\nMy papa is called Peter.\nHe reads to me."
+},
+{
+"k": "say",
+"id": "e_r_essay1",
+"who": "",
+"inner": true,
+"t": "My family. My mama is called Lisa. She is always there.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_r_essay2",
+"who": "",
+"inner": true,
+"t": "Always there. Who taught her to write that? And why does it feel like being accused?",
+"cast": {}
+},
+{
+"k": "press",
+"t": "Put it down"
+},
+{
+"k": "paper",
+"t": ""
+},
+{
+"k": "note",
+"t": "“My mama is always there.” Someone taught her that."
+},
+{
+"k": "use",
+"hot": "box",
+"t": "Look under the bed",
+"cast": {}
+},
+{
+"k": "paper",
+"t": "|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||\n|||||||||||||||||||||||||||||"
+},
+{
+"k": "say",
+"id": "e_r_box1",
+"who": "",
+"inner": true,
+"t": "A shoebox, pushed right to the back. Pages and pages of little lines.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_r_box2",
+"who": "",
+"inner": true,
+"t": "Rows of them. I counted one row. Twenty-nine. And the next. Twenty-nine.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_r_box3",
+"who": "",
+"inner": true,
+"t": "It means something to somebody. I do not want to know what.",
+"cast": {}
+},
+{
+"k": "press",
+"t": "Put it down"
+},
+{
+"k": "paper",
+"t": ""
+},
+{
+"k": "note",
+"t": "Pages of little lines, in rows of twenty-nine."
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_r_done",
+"who": "",
+"inner": true,
+"t": "I put everything back exactly as it was. She would notice. She notices everything.",
+"cast": {}
+},
+{
+"k": "wait",
+"ms": 700
+},
+{
+"k": "objective",
+"t": "The post"
+},
+{
+"k": "reach",
+"up": false,
+"t": "Go downstairs"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 500
+},
+{
+"k": "fade",
+"on": false,
+"ms": 500
+},
+{
+"k": "say",
+"id": "e_d3_tuesday",
+"who": "",
+"inner": true,
+"t": "The result came on a Tuesday.",
+"cast": {}
+},
+{
+"k": "use",
+"hot": "envelope",
+"t": "Pick up the envelope",
+"cast": {}
+},
+{
+"k": "paper",
+"t": "The envelope. Her name on the front, in a hand she knows."
+},
+{
+"k": "say",
+"id": "e_d3_result",
+"who": "",
+"inner": true,
+"t": "Ninety-nine point nine nine percent.",
+"cast": {}
+},
+{
+"k": "press",
+"t": "Put it down"
+},
+{
+"k": "paper",
+"t": ""
+},
+{
+"k": "say",
+"id": "e_d3_mistakes",
+"who": "",
+"inner": true,
+"t": "Laboratories make mistakes. And whoever can make a child disappear can make a result come out right.",
+"cast": {}
+},
+{
+"k": "note",
+"t": "A result can be made to come out right."
+},
+{
+"k": "wait",
+"ms": 2600
+},
+{
+"k": "objective",
+"t": "The phone"
+},
+{
+"k": "use",
+"hot": "phone",
+"t": "Answer",
+"cast": {}
+},
+{
+"k": "wait",
+"ms": 2600
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "say",
+"id": "o_p_hello",
+"who": "Inspector Brouwer",
+"inner": false,
+"t": "Lisa? Inspector Brouwer. I am sorry to ring you at home.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "o_p_woman",
+"who": "Inspector Brouwer",
+"inner": false,
+"t": "I wanted you to hear it from me. The woman has finally made a statement.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_p_and",
+"who": "Lisa",
+"inner": false,
+"t": "And?",
+"cast": {}
+},
+{
+"k": "say",
+"id": "o_p_bench",
+"who": "Inspector Brouwer",
+"inner": false,
+"t": "She claims she found Layla alone. On a bench. That she had been sitting there a long time, and nobody came.",
+"cast": {}
+},
+{
+"k": "wait",
+"ms": 2200
+},
+{
+"k": "say",
+"id": "o_p_would",
+"who": "Inspector Brouwer",
+"inner": false,
+"t": "It is nonsense, of course. It contradicts everything you told us. But she would say that, wouldn't she.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_p_yes",
+"who": "Lisa",
+"inner": false,
+"t": "Yes. She would say that.",
+"cast": {}
+},
+{
+"k": "say",
+"id": "o_p_settling",
+"who": "Inspector Brouwer",
+"inner": false,
+"t": "How is she settling in?",
+"cast": {}
+},
+{
+"k": "say",
+"id": "e_p_perfect",
+"who": "Lisa",
+"inner": false,
+"t": "She is perfect.",
+"cast": {}
+},
+{
+"k": "wait",
+"ms": 900
+},
+{
+"k": "say",
+"id": "e_p_after",
+"who": "",
+"inner": true,
+"t": "I held the phone long after he had gone.",
+"cast": {}
+},
+{
+"k": "objective",
+"t": "Burn it"
+},
+{
+"k": "use",
+"hot": "drawer",
+"t": "Take the lighter",
+"cast": {}
+},
+{
+"k": "use",
+"hot": "sink",
+"t": "Burn the letter",
+"cast": {}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "wait",
+"ms": 4200
+},
+{
+"k": "use",
+"hot": "sink",
+"t": "Run the tap",
+"cast": {
+"girl": [
+330.0,
+562.0,
+0,
+-72.2
+]
+}
+},
+{
+"k": "wait",
+"ms": 2200
+},
+{
+"k": "wait",
+"ms": 700
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "card",
+"t": "Evening",
+"s": "",
+"ms": 1600
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+450.0,
+560.0,
+100
+],
+"yaw": 10.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1500
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "say",
+"id": "t_d3_ash",
+"who": "Peter",
+"inner": false,
+"t": "What did you burn, Lisa?",
+"cast": {
+"peter": [
+820.0,
+695.0,
+0,
+110.0
+]
+}
+},
+{
+"k": "choice",
+"opts": [
+"“Nothing.”",
+"“A letter.”",
+"(Say nothing.)"
+],
+"pick": 2
+},
+{
+"k": "wait",
+"ms": 900
+},
+{
+"k": "say",
+"id": "t_d3_ash2",
+"who": "Peter",
+"inner": false,
+"t": "I saw the envelope. I know what it was.",
+"cast": {
+"peter": [
+820.0,
+695.0,
+0,
+110.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 600
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+370.0,
+160.0,
+100
+],
+"yaw": -10.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1500
+},
+{
+"k": "say",
+"id": "e_d3_couch",
+"who": "",
+"inner": true,
+"t": "He slept on the couch that night.",
+"cast": {
+"peter": [
+635.0,
+62.0,
+48.0,
+-90.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+650.0,
+640.0,
+100
+],
+"yaw": -90.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1500
+},
+{
+"k": "say",
+"id": "e_k_sit",
+"who": "",
+"inner": true,
+"t": "Three in the morning. The notebook open on the kitchen table.",
+"cast": {
+"peter": [
+635.0,
+62.0,
+48.0,
+-90.0
+]
+}
+},
+{
+"k": "choice",
+"opts": [
+"It is not her.",
+"What if it is her?"
+],
+"pick": 0
+},
+{
+"k": "say",
+"id": "e_k_1a",
+"who": "",
+"inner": true,
+"t": "It is not her. Write it down. Seven times, if that is what it takes.",
+"cast": {
+"peter": [
+635.0,
+62.0,
+48.0,
+-90.0
+]
+}
+},
+{
+"k": "choice",
+"opts": [
+"A mother knows her own child.",
+"A mother would not need proof."
+],
+"pick": 0
+},
+{
+"k": "say",
+"id": "e_k_2a",
+"who": "",
+"inner": true,
+"t": "A mother knows her own child. Everyone says so. So why can nobody else see it?",
+"cast": {
+"peter": [
+635.0,
+62.0,
+48.0,
+-90.0
+]
+}
+},
+{
+"k": "choice",
+"opts": [
+"Peter is blind with happiness.",
+"Peter has never once doubted her."
+],
+"pick": 0
+},
+{
+"k": "say",
+"id": "e_k_3a",
+"who": "",
+"inner": true,
+"t": "Peter wants it too much to look. That is not love. That is only relief.",
+"cast": {
+"peter": [
+635.0,
+62.0,
+48.0,
+-90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_k_end",
+"who": "",
+"inner": true,
+"t": "I cannot live in between. I have to know. Not believe. Know.",
+"cast": {
+"peter": [
+635.0,
+62.0,
+48.0,
+-90.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1200
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+450.0,
+560.0,
+100
+],
+"yaw": 10.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1500
+},
+{
+"k": "wait",
+"ms": 1500
+},
+{
+"k": "say",
+"id": "t_d3_forgive",
+"who": "Peter",
+"inner": false,
+"t": "If you ever let her feel this, I will never forgive you.",
+"cast": {
+"peter": [
+690.0,
+695.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "say",
+"id": "e_d3_test1",
+"who": "",
+"inner": true,
+"t": "So I thought of a test that no laboratory could come between.",
+"cast": {
+"peter": [
+690.0,
+695.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d3_test2",
+"who": "",
+"inner": true,
+"t": "There is one thing that only the real Layla knows.",
+"cast": {
+"peter": [
+690.0,
+695.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 2000
+},
+{
+"k": "say",
+"id": "e_d3_story",
+"who": "",
+"inner": true,
+"t": "I told the police the same thing a hundred times. It was in every newspaper. They re-enacted it on television. Everyone knows the story of the oranges.",
+"cast": {
+"peter": [
+690.0,
+695.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d3_nottrue",
+"who": "",
+"inner": true,
+"t": "It isn't true.",
+"cast": {
+"peter": [
+690.0,
+695.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "chapter",
+"id": "truth"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+7120.0,
+2260.0,
+100
+],
+"yaw": 155.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2500
+},
+{
+"k": "say",
+"id": "e_f2_screamed",
+"who": "",
+"inner": true,
+"t": "She had screamed for forty minutes that morning. About her coat. About her shoes. About nothing.",
+"cast": {
+"small": [
+7020.0,
+2300,
+0,
+-111.7
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_f2_abroad",
+"who": "",
+"inner": true,
+"t": "Peter had been abroad for four months. I had not slept through a single night since she was born.",
+"cast": {
+"small": [
+7020.0,
+2300,
+0,
+-111.7
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_f2_thread",
+"who": "",
+"inner": true,
+"t": "At the market it started again. And something in me snapped. Very softly. Like a thread.",
+"cast": {
+"small": [
+7020.0,
+2300,
+0,
+-111.7
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 1500
+},
+{
+"k": "use",
+"hot": "benchFish",
+"t": "Put her on the bench",
+"cast": {
+"small": [
+7020.0,
+2300,
+0,
+-111.7
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 700
+},
+{
+"k": "choice",
+"opts": [
+"“Count to a thousand. Mummy will be right back.”"
+],
+"pick": 0
+},
+{
+"k": "say",
+"id": "e_f2_count",
+"who": "Lisa",
+"inner": false,
+"t": "Count to a thousand. Mummy will be right back.",
+"cast": {
+"small": [
+6900,
+2362.0,
+0,
+-0.0
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Walk to the car"
+},
+{
+"k": "use",
+"hot": "car",
+"t": "Get in",
+"cast": {
+"small": [
+6900,
+2362.0,
+0,
+-0.0
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_f2_walked",
+"who": "",
+"inner": true,
+"t": "And I walked away.",
+"cast": {
+"small": [
+6900,
+2362.0,
+0,
+-0.0
+],
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 800
+},
+{
+"k": "teleport",
+"dark": true,
+"place": "car"
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 800
+},
+{
+"k": "use",
+"hot": "key",
+"t": "Turn the key",
+"cast": {}
+},
+{
+"k": "wait",
+"ms": 700
+},
+{
+"k": "clock",
+"t": "10:41"
+},
+{
+"k": "objective",
+"t": "Hold W to drive"
+},
+{
+"k": "say",
+"id": "e_f2_drove",
+"who": "",
+"inner": true,
+"t": "I started the engine and I drove. Out of the city, with the windows open.",
+"cast": {}
+},
+{
+"k": "clock",
+"t": "10:52"
+},
+{
+"k": "say",
+"id": "e_f2_round",
+"who": "",
+"inner": true,
+"t": "At the roundabout on the ring road, I turned back.",
+"cast": {}
+},
+{
+"k": "press",
+"t": "Turn back"
+},
+{
+"k": "fade",
+"on": true,
+"ms": 500
+},
+{
+"k": "wait",
+"ms": 300
+},
+{
+"k": "fade",
+"on": false,
+"ms": 500
+},
+{
+"k": "clock",
+"t": "11:03"
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "say",
+"id": "e_f2_22",
+"who": "",
+"inner": true,
+"t": "Twenty-two minutes.",
+"cast": {}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 1000
+},
+{
+"k": "clock",
+"t": ""
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+9120.0,
+3060.0,
+100
+],
+"yaw": -160.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 1000
+},
+{
+"k": "objective",
+"t": "Go back to her"
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "wait",
+"ms": 1800
+},
+{
+"k": "say",
+"id": "e_f2_empty",
+"who": "",
+"inner": true,
+"t": "The bench was empty.",
+"cast": {
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_f2_noone",
+"who": "",
+"inner": true,
+"t": "I have never told anyone. Not the police. Not Peter. Not God.",
+"cast": {
+"vendor": [
+8030.0,
+1310.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 2500
+},
+{
+"k": "chapter",
+"id": "day4"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "card",
+"t": "Day Four",
+"s": "",
+"ms": 2800
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+470.0,
+690.0,
+100
+],
+"yaw": 20.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 2000
+},
+{
+"k": "say",
+"id": "t_d4_shop",
+"who": "Peter",
+"inner": false,
+"t": "I'm off to the shops. Back in an hour.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+],
+"peter": [
+335.0,
+560.0,
+0,
+-90.0
+]
+}
+},
+{
+"k": "objective",
+"t": "Sit down with her"
+},
+{
+"k": "use",
+"hot": "seat",
+"t": "Sit down opposite her",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 400
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+650.0,
+640.0,
+100
+],
+"yaw": -90.0
+},
+{
+"k": "move",
+"on": false
+},
+{
+"k": "fade",
+"on": false,
+"ms": 400
+},
+{
+"k": "choice",
+"opts": [
+"“What are you drawing?”",
+"“Do you remember where Mummy was, when you were taken?”"
+],
+"pick": 1
+},
+{
+"k": "say",
+"id": "e_d4_ask",
+"who": "Lisa",
+"inner": false,
+"t": "Do you remember where Mummy was, when you were taken?",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 5200
+},
+{
+"k": "say",
+"id": "n_d4_oranges",
+"who": "The girl",
+"inner": false,
+"t": "You were buying oranges. You turned around for a moment.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d4_relief1",
+"who": "",
+"inner": true,
+"t": "I had to hold on to the table. The relief was so great it made me feel sick.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_d4_relief2",
+"who": "",
+"inner": true,
+"t": "The story from the newspaper. She had learned it, the way she had learned everything.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "She gave the newspaper story. She learned it."
+},
+{
+"k": "say",
+"id": "e_d4_relief3",
+"who": "",
+"inner": true,
+"t": "I was right. I was not mad. My daughter was somewhere else, and this was a stranger.",
+"cast": {
+"girl": [
+650.0,
+512.0,
+0,
+-0.0
+]
+}
+},
+{
+"k": "fade",
+"on": true,
+"ms": 2500
+},
+{
+"k": "chapter",
+"id": "night4"
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "wait",
+"ms": 1500
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+895.0,
+625.0,
+380
+],
+"yaw": -90.0
+},
+{
+"k": "say",
+"id": "e_n4_wake",
+"who": "",
+"inner": true,
+"t": "That night I woke because someone was standing beside my bed.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "fade",
+"on": false,
+"ms": 4000
+},
+{
+"k": "say",
+"id": "e_n4_pj",
+"who": "",
+"inner": true,
+"t": "She had buttoned her pyjamas straight. She whispered, so that Peter would not wake.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_n4_right",
+"who": "Layla",
+"inner": false,
+"t": "I said it right, didn't I? About the oranges?",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_n4_cant",
+"who": "",
+"inner": true,
+"t": "I could not speak.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_n4_told",
+"who": "Layla",
+"inner": false,
+"t": "I said it like that to the police too. And to Daddy. I never told anyone, Mama. I really didn't.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_n4_count",
+"who": "Layla",
+"inner": false,
+"t": "I did count. But I could only count to twenty-nine. So I kept starting again.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "n_n4_lady",
+"who": "Layla",
+"inner": false,
+"t": "And then a lady came, and she said you had sent her. Because you weren't coming back.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 900
+},
+{
+"k": "say",
+"id": "n_n4_eat",
+"who": "Layla",
+"inner": false,
+"t": "I eat everything now. Mushrooms too. And I don't cry anymore, and I don't need the light. I will never call for you at night again.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 1200
+},
+{
+"k": "say",
+"id": "n_n4_stay",
+"who": "Layla",
+"inner": false,
+"t": "You don't have to go away anymore.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_n4_prayed",
+"who": "",
+"inner": true,
+"t": "For three years I prayed that my daughter would come back. And when she came back, I prayed for four months that it wasn't her.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_n4_stranger",
+"who": "",
+"inner": true,
+"t": "A stranger cannot know what I did.",
+"cast": {
+"girl": [
+895.0,
+545.0,
+280,
+-0.0
+]
+}
+},
+{
+"k": "press",
+"t": "Lift her"
+},
+{
+"k": "fade",
+"on": true,
+"ms": 600
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+830.0,
+542.0,
+380
+],
+"yaw": -180.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 900
+},
+{
+"k": "objective",
+"t": "Carry her to her bed"
+},
+{
+"k": "say",
+"id": "e_n4_lift",
+"who": "",
+"inner": true,
+"t": "She weighed almost nothing. She held herself stiff, like someone who is not sure it is allowed.",
+"cast": {
+"girl": [
+800,
+600,
+362.0,
+-0.0
+]
+}
+},
+{
+"k": "wait",
+"ms": 6000
+},
+{
+"k": "use",
+"hot": "laylaBed",
+"t": "Lay her down",
+"cast": {
+"girl": [
+800,
+600,
+362.0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "She ate the mushrooms. Layla would have cried at the smell.",
+"truth": "She ate them for me."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "objective",
+"t": ""
+},
+{
+"k": "fade",
+"on": true,
+"ms": 600
+},
+{
+"k": "say",
+"id": "e_n4_proof",
+"who": "",
+"inner": true,
+"t": "Everything I had collected as proof, she had done for me. Every empty plate. Every night in the dark with her eyes open.",
+"cast": {
+"girl": [
+800,
+600,
+362.0,
+-0.0
+]
+}
+},
+{
+"k": "note",
+"t": "She watches me. When I look, she looks away.",
+"truth": "She was watching to see if I would stay."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "teleport",
+"dark": false,
+"loc": [
+860.0,
+190.0,
+380
+],
+"yaw": 120.0
+},
+{
+"k": "move",
+"on": true
+},
+{
+"k": "fade",
+"on": false,
+"ms": 900
+},
+{
+"k": "say",
+"id": "e_n4_watch",
+"who": "",
+"inner": true,
+"t": "She had not been watching me the way an intruder watches. She had been watching to see if I would stay.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "note",
+"t": "She sleeps with the door shut, in the dark. She never calls.",
+"truth": "So that she would never wake me again."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "Her shoes stand side by side.",
+"truth": "So that there would be nothing to shout about."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "She colours inside the lines.",
+"truth": "She drew the house she wanted to stay in."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "In every photograph, Layla is crying. This one never does.",
+"truth": "She had learned what the crying cost."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "She says “Mama” like a word in a foreign language.",
+"truth": "She was not sure she was still allowed to."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "The scar is there. Scars can be copied.",
+"truth": "It was her scar."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "She sits by the front door at night.",
+"truth": "She was making sure I did not leave."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "She took my scarf. She studies me.",
+"truth": "She wanted something that smelled of me."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "“My mama is always there.” Someone taught her that.",
+"truth": "She wrote what she wished for."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "Pages of little lines, in rows of twenty-nine.",
+"truth": "She was still counting."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "A result can be made to come out right.",
+"truth": "It was right."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "note",
+"t": "She gave the newspaper story. She learned it.",
+"truth": "She kept my secret."
+},
+{
+"k": "wait",
+"ms": 1900
+},
+{
+"k": "wait",
+"ms": 1400
+},
+{
+"k": "say",
+"id": "e_end_door",
+"who": "",
+"inner": true,
+"t": "I left her door wide open.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "say",
+"id": "e_end_light",
+"who": "",
+"inner": true,
+"t": "Then I turned on the landing light.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "cut",
+"on": true
+},
+{
+"k": "wait",
+"ms": 2600
+},
+{
+"k": "say",
+"id": "e_end_not",
+"who": "",
+"inner": true,
+"t": "Not for her.",
+"cast": {
+"girl": [
+832.0,
+75.0,
+330.0,
+90.0
+]
+}
+},
+{
+"k": "card",
+"t": "Count to a Thousand",
+"s": "",
+"ms": 5000
+}
+]
+}
