@@ -41,6 +41,9 @@ private:
 	float Timer = 0.f;           // counts down for timed steps
 	float StepTime = 0.f;        // time spent in the current step
 	bool bAuto = false;          // -CttAuto: plays itself, takes screenshots, quits
+	bool bWalk = false;          // -CttWalk: stair walk test
+	int32 WalkLeg = 0;
+	float WalkTime = 0.f, WalkLegTime = 0.f, WalkLogTime = 0.f;
 	bool bDark = false;          // scene whose place is not built: screen stays black
 	bool bShot = false;
 	int32 ShotCount = 0;
@@ -56,6 +59,7 @@ private:
 	void Enter(const FJsonObject& S);
 	bool Done(const FJsonObject& S, float Dt);
 	void Advance();
+	void WalkTick(float Dt);
 	void ApplyCast(const FJsonObject& S);
 	bool LookingAt(const FHot& H) const;
 	bool Pressed() const;

@@ -21,12 +21,17 @@ DOOR = (0, 2.1)
 box("Floor_Hall_Living", (10, 4, 0.1), (5, -2, -0.05), M["floor"], G)
 box("Floor_Hall_Back", (3, 4, 0.1), (1.5, -6, -0.05), M["floor"], G)
 box("Floor_Kitchen", (7, 4, 0.1), (6.5, -6, -0.05), M["tile"], G)
-# slab between storeys, with the stair void (game x 0..1.15, z 3.8..7.4)
-box("Slab_A", (10, 3.8, SLAB), (5, -1.9, H + SLAB / 2), M["ceil"], C)
-box("Slab_B", (8.85, 3.6, SLAB), (1.15 + 8.85 / 2, -5.6, H + SLAB / 2), M["ceil"], C)
-box("Slab_C", (10, 0.6, SLAB), (5, -7.7, H + SLAB / 2), M["ceil"], C)
-box("Floor_Up_Landing", (10, 2, 0.02), (5, -4, UP + 0.01), M["carpet"], U)
-box("Floor_Up_Front", (10, 3, 0.02), (5, -1.5, UP + 0.01), M["carpet"], U)
+# slab between storeys, with the stair void (game x 0..1.15, z 1.6..4.2): the stairs start by the front door
+# and climb towards the back, arriving on the landing. The void starts early enough for a 1.7 m body
+# that is already a few steps up (the walk test in the Unreal runtime checks this).
+box("Slab_A", (10, 1.6, SLAB), (5, -0.8, H + SLAB / 2), M["ceil"], C)
+box("Slab_B", (8.85, 2.6, SLAB), (1.15 + 8.85 / 2, -2.9, H + SLAB / 2), M["ceil"], C)
+box("Slab_C", (10, 3.8, SLAB), (5, -6.1, H + SLAB / 2), M["ceil"], C)
+# upper floor finish leaves that same void open, or nobody gets up the stairs
+box("Floor_Up_Front_Closet", (1.15, 1.6, 0.02), (0.575, -0.8, UP + 0.01), M["carpet"], U)
+box("Floor_Up_Front", (8.85, 3, 0.02), (1.15 + 8.85 / 2, -1.5, UP + 0.01), M["carpet"], U)
+box("Floor_Up_Landing", (8.85, 1.2, 0.02), (1.15 + 8.85 / 2, -3.6, UP + 0.01), M["carpet"], U)
+box("Floor_Up_Landing_Top", (10, 0.8, 0.02), (5, -4.6, UP + 0.01), M["carpet"], U)
 box("Floor_Up_Back", (10, 3, 0.02), (5, -6.5, UP + 0.01), M["carpet"], U)
 box("Floor_Up_Bath", (3.4, 2.9, 0.025), (3.25, -1.5, UP + 0.0125), M["tile"], U)
 box("Ceiling_Upper", (10, 8, 0.1), (5, -4, UP + H + 0.05), M["ceil"], C)
@@ -44,12 +49,14 @@ wall("Wall_U_Front", 'x', 0, -0.12, 10.12, UP, M["wall"], U, [(2.5, 3.3, 1.3, 2.
 wall("Wall_U_Back", 'x', 8, -0.12, 10.12, UP, M["wall"], U, [(2.4, 3.6, 1.0, 2.2)], EXT)
 wall("Wall_U_Left", 'z', 0, 0, 8, UP, M["wall"], U, [(3.6, 4.6, 1.2, 2.2)], EXT)
 wall("Wall_U_Right", 'z', 10, 0, 8, UP, M["wall"], U, [(6.3, 7.5, 1.0, 2.2)], EXT)
-wall("Wall_U_FrontRooms", 'x', 3, 0.12, 9.88, UP, M["wall"], U, [(3.0, 3.95, *DOOR), (6.0, 6.95, *DOOR)])
-wall("Wall_U_BackRooms", 'x', 5, 1.21, 9.88, UP, M["wall"], U, [(3.0, 3.95, *DOOR), (6.0, 6.95, *DOOR)])
+wall("Wall_U_FrontRooms", 'x', 3, 1.21, 9.88, UP, M["wall"], U, [(3.0, 3.95, *DOOR), (6.0, 6.95, *DOOR)])
+wall("Wall_U_BackRooms", 'x', 5, 0.12, 9.88, UP, M["wall"], U, [(3.0, 3.95, *DOOR), (6.0, 6.95, *DOOR)])
 wall("Wall_U_Bath_Layla", 'z', 5, 0.12, 2.94, UP, M["wall_c"], U)
 wall("Wall_U_Bath_Left", 'z', 1.5, 0.12, 2.94, UP, M["wall"], U)
 wall("Wall_U_Study_Master", 'z', 5, 5.06, 7.88, UP, M["wall"], U)
 wall("Wall_U_Stairwell", 'z', 1.15, 5.06, 7.88, UP, M["wall"], U)
+wall("Wall_U_StairHead", 'z', 1.15, 0.12, 3.06, UP, M["wall"], U)      # side of the stairwell, upstairs
+wall("Wall_U_StairCloset", 'x', 1.6, 0.12, 1.09, UP, M["wall"], U)    # closes the stairwell towards the front
 
 # ---------------- frames, doors, windows
 T = M["trim"]
@@ -76,24 +83,24 @@ for nm, c, s in [("Bath", 3, 3.0), ("Layla", 3, 6.0), ("Study", 5, 3.0), ("Maste
     box("Door_" + nm + "_Handle", (0.12, 0.09, 0.02), (s + 0.83, -c, UP + 1.02), M["metal"], U).parent = d
     for ch in d.children: ch.matrix_parent_inverse = d.matrix_world.inverted()
 
-# ---------------- staircase: foot at game z=7.4, top at z=3.8, along the left wall
-N = 13; rise = UP / N; tread = 3.6 / (N - 1)
+# ---------------- staircase along the left wall: foot at game z=FOOT near the front door, top at z=TOP on the landing
+N = 13; rise = UP / N; FOOT = 1.2; TOP = 4.2; RUN = TOP - FOOT; tread = RUN / (N - 1)
 for i in range(N - 1):
-    z = 7.4 - tread * (i + 0.5)
+    z = FOOT + tread * (i + 0.5)
     box(f"Stair_Tread_{i+1:02d}", (1.05, tread + 0.03, 0.04), (0.645, -z, rise * (i + 1) - 0.02), M["stair"], G, bevel=0.004)
-    box(f"Stair_Riser_{i+1:02d}", (1.05, 0.02, rise - 0.04), (0.645, -(7.4 - tread * i) + 0.01, rise * i + (rise - 0.04) / 2), T, G)
+    box(f"Stair_Riser_{i+1:02d}", (1.05, 0.02, rise - 0.04), (0.645, -(FOOT + tread * i) - 0.01, rise * i + (rise - 0.04) / 2), T, G)
 # stringer and balustrade
-ang = math.atan2(UP - rise, 3.6)
-s1 = box("Stair_Stringer", (0.04, 4.1, 0.3), (1.17, -5.6, UP / 2 - 0.12), T, G); s1.rotation_euler = (ang, 0, 0)
-r1 = box("Stair_Handrail", (0.05, 4.1, 0.05), (1.17, -5.6, UP / 2 + 0.85), M["stair"], G, bevel=0.01); r1.rotation_euler = (ang, 0, 0)
+ang = math.atan2(UP - rise, RUN); MIDZ = (FOOT + TOP) / 2; LEN = math.hypot(RUN, UP - rise) + 0.25
+s1 = box("Stair_Stringer", (0.04, LEN, 0.3), (1.17, -MIDZ, UP / 2 - 0.12), T, G); s1.rotation_euler = (-ang, 0, 0)
+r1 = box("Stair_Handrail", (0.05, LEN, 0.05), (1.17, -MIDZ, UP / 2 + 0.85), M["stair"], G, bevel=0.01); r1.rotation_euler = (-ang, 0, 0)
 for i in range(0, N - 1):
-    z = 7.4 - tread * (i + 0.5)
+    z = FOOT + tread * (i + 0.5)
     box(f"Stair_Baluster_{i+1:02d}", (0.025, 0.025, 0.9), (1.17, -z, rise * (i + 1) + 0.43), T, G)
-box("Stair_Newel", (0.09, 0.09, 1.1), (1.17, -7.45, 0.55), M["stair"], G, bevel=0.008)
-# upstairs guard around the void
-box("Landing_Guard_Rail", (0.05, 1.25, 0.05), (1.17, -4.42, UP + 0.95), M["stair"], U, bevel=0.01)
-for i in range(8): box(f"Landing_Baluster_{i+1:02d}", (0.025, 0.025, 0.93), (1.17, -3.86 - i * 0.16, UP + 0.465), T, U)
-box("Landing_Newel", (0.09, 0.09, 1.05), (1.17, -3.8, UP + 0.525), M["stair"], U, bevel=0.008)
+box("Stair_Newel", (0.09, 0.09, 1.1), (1.17, -(FOOT - 0.05), 0.55), M["stair"], G, bevel=0.008)
+# upstairs guard along the void
+box("Landing_Guard_Rail", (0.05, TOP - 3.06, 0.05), (1.17, -(3.06 + TOP) / 2, UP + 0.95), M["stair"], U, bevel=0.01)
+for i in range(7): box(f"Landing_Baluster_{i+1:02d}", (0.025, 0.025, 0.93), (1.17, -3.14 - i * 0.16, UP + 0.465), T, U)
+box("Landing_Newel", (0.09, 0.09, 1.05), (1.17, -TOP, UP + 0.525), M["stair"], U, bevel=0.008)
 
 # ---------------- skirting boards along interior faces (simple strips)
 def skirt(nm, ax, c, a, b, z0, side, col):
@@ -103,7 +110,7 @@ def skirt(nm, ax, c, a, b, z0, side, col):
 for nm, ax, c, a, b, side in [("L1", 'x', 4, 3.06, 6.0, 1), ("L2", 'x', 4, 7.5, 9.94, 1), ("L3", 'x', 4, 3.06, 6.0, -1), ("L4", 'x', 4, 7.5, 9.94, -1),
                               ("H1", 'z', 3, 0.12, 1.0, 1), ("H2", 'z', 3, 2.2, 5.0, 1), ("H3", 'z', 3, 6.2, 7.88, 1), ("H4", 'z', 3, 0.12, 1.0, -1), ("H5", 'z', 3, 2.2, 5.0, -1), ("H6", 'z', 3, 6.2, 7.88, -1)]:
     skirt("Skirting_G_" + nm, ax, c, a, b, 0, side, G)
-for nm, ax, c, a, b, side in [("C1", 'x', 3, 0.12, 3.0, -1), ("C2", 'x', 3, 3.95, 6.0, -1), ("C3", 'x', 3, 6.95, 9.88, -1), ("C4", 'x', 5, 1.21, 3.0, 1), ("C5", 'x', 5, 3.95, 6.0, 1), ("C6", 'x', 5, 6.95, 9.88, 1),
+for nm, ax, c, a, b, side in [("C1", 'x', 3, 1.21, 3.0, -1), ("C2", 'x', 3, 3.95, 6.0, -1), ("C3", 'x', 3, 6.95, 9.88, -1), ("C4", 'x', 5, 1.21, 3.0, 1), ("C5", 'x', 5, 3.95, 6.0, 1), ("C6", 'x', 5, 6.95, 9.88, 1),
                               ("R1", 'x', 3, 6.95, 9.88, 1), ("R2", 'x', 3, 5.06, 6.0, 1), ("R3", 'z', 5, 0.12, 2.94, 1)]:
     skirt("Skirting_U_" + nm, ax, c, a, b, UP, side, U)
 
