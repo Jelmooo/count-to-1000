@@ -102,6 +102,7 @@ L["bench"] = prop("SM_Bench", [B((1.5, 0.11, 0.035), (0, y, 0.45), P["bench"], 0
             tilt(B((0.05, 0.05, 0.88), (sx, 0.17, 0.44), P["iron"], 0.0), -0.12, (sx, 0.17, 0.45))] for sx in (-0.65, 0.65)], []))
 L["lamp"] = prop("SM_Lamppost", [Cy(0.09, 0.5, (0, 0, 0.25), P["iron"], r2=0.06), Cy(0.045, 3.2, (0, 0, 2.1), P["iron"], segs=12), Cy(0.07, 0.06, (0, 0, 3.72), P["iron"]),
     Cy(0.11, 0.34, (0, 0, 3.92), P["lamp"], r2=0.17, segs=8), Cy(0.2, 0.1, (0, 0, 4.14), P["iron"], r2=0.03, segs=8)])
+L["lamp"] = scan("street_lamp_01", LIB, like=L["lamp"])
 L["bollard"] = prop("SM_Bollard", [Cy(0.07, 0.85, (0, 0, 0.425), P["iron"], r2=0.06, segs=12), S(0.075, (0, 0, 0.87), P["iron"])])
 def tree():
     parts = [Cy(0.16, 3.2, (0, 0, 1.6), P["bark"], r2=0.1, segs=10), B((1.3, 1.3, 0.02), (0, 0, 0.01), P["iron"], 0.0)]

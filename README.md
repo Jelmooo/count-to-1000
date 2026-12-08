@@ -75,6 +75,12 @@ Surfaces use CC0 texture sets from [Poly Haven](https://polyhaven.com) (floor, w
 paving). `tools/blender/fetch_textures.py` downloads them to `export/textures` (about 80 MB, not in the repo); the Blender
 meshes carry UVs in metres and `build_level.py` builds the textured materials from the `SURFACES` table.
 
+Furniture comes from scanned CC0 models, also Poly Haven (sofa, armchair, tables, chairs, nightstand, pendant lamp,
+sideboard, plants, picture frames, clock, street lamp; about 90 MB in `export/models`). `scan()` in `ctt_lib.py` imports a
+glTF and stretches it onto the bounding box of the block model it replaces, so everything placed on or around it still
+fits; without the downloads the block models are used. `build_level.py` makes their materials from the maps listed in
+the manifest.
+
 `-CttWalk` instead of `-CttAuto` walks the player up and down the stairs with real movement input and logs
 `WALK OK` or `WALK FAIL` with the position where it got stuck.
 

@@ -1,6 +1,6 @@
 """Shared helpers for building the Count to a Thousand asset set in Blender (Z up, metres).
 Game coordinates (x, z) map to Blender (x, -z). Run with exec() inside Blender."""
-import bpy, bmesh, math
+import bpy, bmesh, math, os, re
 from mathutils import Vector, Matrix
 
 H = 2.6          # ceiling height
@@ -115,3 +115,57 @@ def frame(name, axis, c, s, e, lo, hi, z0, m, col, depth=0.16, t=0.035, glass=No
         bx(s + t, e - t, lo + t, hi - t, 0.012, glass)
         bx((s + e) / 2 - 0.02, (s + e) / 2 + 0.02, lo + t, hi - t, 0.05)
     return parts
+
+
+# ---------------------------------------------------------------- scanned models (Poly Haven, CC0)
+MODELS = r"C:\Users\jelme\Documents\CountToAThousand\export\models"
+
+def _bounds(me):
+    xs = [v.co for v in me.vertices]
+    return Vector((min(c.x for c in xs), min(c.y for c in xs), min(c.z for c in xs))), Vector((max(c.x for c in xs), max(c.y for c in xs), max(c.z for c in xs)))
+
+def scan(model_id, lib, like=None, name=None, yaw=0.0, height=None, wall=False):
+    """A scanned model from export/models/<id> (see fetch_textures.py) as a library prop, front facing -Y.
+    like: an existing library prop to replace; the scan is stretched onto its bounding box, so everything placed on or
+    around it still fits, and it takes over its name. Otherwise it keeps its real size (or is scaled to `height`) with
+    the origin at the bottom centre, or at the centre of its back when it hangs on a wall. Returns `like` if the
+    model has not been downloaded, so the scene still builds without the downloads."""
+    path = os.path.join(MODELS, model_id, model_id + ".gltf")
+    if not os.path.exists(path): return like
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in new if o.type == 'MESH']
+    for o in meshes:
+        o.data = o.data.copy(); o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4); o.parent = None
+    o = meshes[0]
+    if len(meshes) > 1:
+        with bpy.context.temp_override(active_object=o, object=o, selected_objects=meshes, selected_editable_objects=meshes):
+            bpy.ops.object.join()
+    for x in [x for x in bpy.data.objects if x not in before and x != o]:   # empties and other leftovers of the import
+        bpy.data.objects.remove(x, do_unlink=True)
+    me = o.data
+    if yaw: me.transform(Matrix.Rotation(math.radians(yaw), 4, 'Z'))
+    lo, hi = _bounds(me)
+    if like is not None:
+        tlo, thi = _bounds(like.data)
+        sc = [(thi[i] - tlo[i]) / max(1e-6, hi[i] - lo[i]) for i in range(3)]
+        me.transform(Matrix.Translation(tlo) @ Matrix.Diagonal((sc[0], sc[1], sc[2], 1)) @ Matrix.Translation(-lo))
+    else:
+        k = (height / (hi.z - lo.z)) if height else 1.0
+        org = Vector(((lo.x + hi.x) / 2, hi.y, (lo.z + hi.z) / 2)) if wall else Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+        me.transform(Matrix.Scale(k, 4) @ Matrix.Translation(-org))
+    for i, m in enumerate(me.materials):
+        if not m: continue
+        m.name = "M_PH_%s%s" % (model_id, "" if i == 0 else "_%d" % i)
+        for nd in m.node_tree.nodes:
+            if nd.type == 'TEX_IMAGE' and nd.image:
+                fp = bpy.path.abspath(nd.image.filepath)
+                kind = re.search(r"_(diff|nor|arm|rough|metal)(?:_gl|_dx)?_\dk\.", os.path.basename(fp).lower())   # the map type sits just before the resolution
+                if kind: m["ph_" + kind.group(1)] = fp
+    nm = name or (like.name if like is not None else "SM_" + model_id)
+    if like is not None: bpy.data.objects.remove(like, do_unlink=True)
+    for c in list(o.users_collection): c.objects.unlink(o)
+    lib.objects.link(o); o.location = (0, 0, 0); o.rotation_euler = (0, 0, 0); o.scale = (1, 1, 1); o.name = nm; me.name = nm
+    for p in me.polygons: p.use_smooth = True
+    return o
