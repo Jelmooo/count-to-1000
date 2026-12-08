@@ -138,9 +138,9 @@ void ACttDirector::EndPlay(const EEndPlayReason::Type Reason)
 void ACttDirector::BuildUi()
 {
 	if (!GEngine || !GEngine->GameViewport) { return; }
-	const FSlateFontInfo Body = FCoreStyle::GetDefaultFontStyle("Regular", 20);
-	const FSlateFontInfo Italic = FCoreStyle::GetDefaultFontStyle("Italic", 20);
-	const FSlateFontInfo Small = FCoreStyle::GetDefaultFontStyle("Regular", 14);
+	const FSlateFontInfo Body = FCoreStyle::GetDefaultFontStyle("Regular", 23);
+	const FSlateFontInfo Italic = FCoreStyle::GetDefaultFontStyle("Italic", 23);
+	const FSlateFontInfo Small = FCoreStyle::GetDefaultFontStyle("Regular", 17);
 	const FSlateFontInfo Big = FCoreStyle::GetDefaultFontStyle("Light", 44);
 	const FLinearColor Shadow(0, 0, 0, 0.85f);
 	auto Txt = [](const FString& S) { return FText::FromString(S); };
