@@ -1,0 +1,369 @@
+{
+ "comment": "Interaction hot spots in Unreal centimetres (x, y, z) and box half-extents, generated from js/world.js",
+ "hotspots": [
+  {
+   "id": "pan",
+   "area": "ground",
+   "location": [
+    590.0,
+    760.0,
+    105.0
+   ],
+   "extent": [
+    35.0,
+    30.0,
+    25.0
+   ]
+  },
+  {
+   "id": "sink",
+   "area": "ground",
+   "location": [
+    820.0,
+    760.0,
+    105.0
+   ],
+   "extent": [
+    40.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "id": "drawer",
+   "area": "ground",
+   "location": [
+    700.0,
+    736.0,
+    75.0
+   ],
+   "extent": [
+    30.0,
+    10.0,
+    15.0
+   ]
+  },
+  {
+   "id": "girlPlate",
+   "area": "ground",
+   "location": [
+    650.0,
+    552.0,
+    85.0
+   ],
+   "extent": [
+    20.0,
+    20.0,
+    15.0
+   ]
+  },
+  {
+   "id": "table",
+   "area": "ground",
+   "location": [
+    650.0,
+    580.0,
+    85.0
+   ],
+   "extent": [
+    75.0,
+    45.0,
+    17.5
+   ]
+  },
+  {
+   "id": "seat",
+   "area": "ground",
+   "location": [
+    650.0,
+    648.0,
+    70.0
+   ],
+   "extent": [
+    30.0,
+    30.0,
+    50.0
+   ]
+  },
+  {
+   "id": "shoes",
+   "area": "ground",
+   "location": [
+    262.0,
+    45.0,
+    15.0
+   ],
+   "extent": [
+    25.0,
+    25.0,
+    20.0
+   ]
+  },
+  {
+   "id": "drawing",
+   "area": "ground",
+   "location": [
+    650.0,
+    550.0,
+    85.0
+   ],
+   "extent": [
+    22.5,
+    17.5,
+    15.0
+   ]
+  },
+  {
+   "id": "flyers",
+   "area": "ground",
+   "location": [
+    268.0,
+    330.0,
+    35.0
+   ],
+   "extent": [
+    30.0,
+    25.0,
+    30.0
+   ]
+  },
+  {
+   "id": "marks",
+   "area": "ground",
+   "location": [
+    290.0,
+    490.0,
+    105.0
+   ],
+   "extent": [
+    10.0,
+    15.0,
+    35.0
+   ]
+  },
+  {
+   "id": "album",
+   "area": "ground",
+   "location": [
+    725.0,
+    195.0,
+    50.0
+   ],
+   "extent": [
+    22.5,
+    20.0,
+    15.0
+   ]
+  },
+  {
+   "id": "phone",
+   "area": "ground",
+   "location": [
+    770.0,
+    750.0,
+    100.0
+   ],
+   "extent": [
+    20.0,
+    25.0,
+    20.0
+   ]
+  },
+  {
+   "id": "envelope",
+   "area": "ground",
+   "location": [
+    145.0,
+    60.0,
+    20.0
+   ],
+   "extent": [
+    30.0,
+    30.0,
+    25.0
+   ]
+  },
+  {
+   "id": "switch",
+   "area": "up",
+   "location": [
+    555.0,
+    490.0,
+    400.0
+   ],
+   "extent": [
+    22.5,
+    10.0,
+    22.5
+   ]
+  },
+  {
+   "id": "laylaBed",
+   "area": "up",
+   "location": [
+    890.0,
+    75.0,
+    340.0
+   ],
+   "extent": [
+    95.0,
+    50.0,
+    35.0
+   ]
+  },
+  {
+   "id": "desk",
+   "area": "up",
+   "location": [
+    775.0,
+    268.0,
+    355.0
+   ],
+   "extent": [
+    40.0,
+    25.0,
+    20.0
+   ]
+  },
+  {
+   "id": "pillow",
+   "area": "up",
+   "location": [
+    955.0,
+    75.0,
+    340.0
+   ],
+   "extent": [
+    25.0,
+    35.0,
+    20.0
+   ]
+  },
+  {
+   "id": "box",
+   "area": "up",
+   "location": [
+    850.0,
+    140.0,
+    295.0
+   ],
+   "extent": [
+    30.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "id": "hair",
+   "area": "up",
+   "location": [
+    770.0,
+    175.0,
+    335.0
+   ],
+   "extent": [
+    30.0,
+    30.0,
+    50.0
+   ]
+  },
+  {
+   "id": "rabbit",
+   "area": "up",
+   "location": [
+    970.0,
+    220.0,
+    435.0
+   ],
+   "extent": [
+    25.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "id": "clothes",
+   "area": "up",
+   "location": [
+    570.0,
+    70.0,
+    340.0
+   ],
+   "extent": [
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "id": "brush",
+   "area": "up",
+   "location": [
+    330.0,
+    25.0,
+    382.0
+   ],
+   "extent": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "id": "oranges",
+   "area": "market",
+   "location": [
+    8000.0,
+    1400.0,
+    110.0
+   ],
+   "extent": [
+    50.0,
+    45.0,
+    30.0
+   ]
+  },
+  {
+   "id": "benchFish",
+   "area": "market",
+   "location": [
+    6900.0,
+    2360.0,
+    60.0
+   ],
+   "extent": [
+    75.0,
+    30.0,
+    40.0
+   ]
+  },
+  {
+   "id": "car",
+   "area": "market",
+   "location": [
+    9210.0,
+    3080.0,
+    90.0
+   ],
+   "extent": [
+    25.0,
+    80.0,
+    70.0
+   ]
+  },
+  {
+   "id": "door",
+   "area": "up",
+   "location": [
+    650.0,
+    300.0,
+    385.0
+   ],
+   "extent": [
+    50.0,
+    25.0,
+    100.0
+   ]
+  }
+ ]
+}
