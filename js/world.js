@@ -130,7 +130,7 @@ export function buildWorld() {
   box(G.group, 0.95, 2.05, 0.06, 1.5, 1.025, 0.1, 0x33413a); box(G.group, 0.26, 0.04, 0.02, 1.5, 0.95, 0.14, 0xb09a5a);
   box(G.group, 0.8, 0.02, 0.5, 1.5, 0.01, 0.55, 0x4a4032);
   box(G.group, 0.05, 1.7, 0.05, 2.75, 0.85, 0.3, TRIM); box(G.group, 0.5, 0.05, 0.05, 2.75, 1.7, 0.3, TRIM); // coat stand
-  box(G.group, 0.3, 0.8, 0.12, 2.6, 1.2, 0.32, 0x57524a); box(G.group, 0.22, 0.5, 0.1, 2.88, 1.3, 0.32, 0xa33b2e); // coats: one small and red
+  box(G.group, 0.3, 0.8, 0.12, 2.6, 1.2, 0.32, 0x57524a); box(G.group, 0.22, 0.5, 0.1, 2.88, 1.3, 0.32, 0xd9b23a); // coats: one small and yellow
   windowPane(G, 1.5, 2.33, 0.07, 0.9, 0.34, 'x');
   // stairs (decorative; you go up with a prompt)
   for (let i = 0; i < 13; i++) box(G.group, 1.05, 0.2 * (i + 1), 0.31, 0.6, 0.1 * (i + 1), 3.6 + i * 0.31 + 0.15, 0x7a6a58);
@@ -178,6 +178,9 @@ export function buildWorld() {
   W.hallLamp = lamp(G, 1.7, 2.1, 2.6, 6);
   W.toyBox = box(G.group, 0.5, 0.3, 0.36, 5.2, 0.15, 2.9, 0x8a6f4a);
   W.envelope = box(G.group, 0.23, 0.012, 0.16, 1.45, 0.03, 0.6, 0xf1efe8); W.envelope.rotation.y = 0.3; W.envelope.visible = false;
+  box(G.group, 0.09, 0.07, 0.22, 2.55, 0.035, 0.45, 0x7a3a2e); box(G.group, 0.09, 0.07, 0.22, 2.68, 0.035, 0.45, 0x7a3a2e);
+  W.shoesHot = hot(G.group, 2.62, 0.15, 0.45, 0.5, 0.4, 0.5);
+  W.drawingHot = hot(G.group, 6.5, 0.85, 5.5, 0.45, 0.3, 0.35);
   W.envelopeHot = hot(G.group, 1.45, 0.2, 0.6, 0.6, 0.5, 0.6);
 
   // ------------------------------------------------ upstairs
@@ -196,17 +199,18 @@ export function buildWorld() {
   W.switchPlate = box(U.group, 0.085, 0.085, 0.02, 5.55, 1.2, 4.93, 0xf0eee8); box(U.group, 0.03, 0.045, 0.015, 5.55, 1.2, 4.915, 0xd8d5cc);
   W.switchHot = hot(U.group, 5.55, 1.2, 4.9, 0.45, 0.45, 0.2);
   // her room
-  const nb = bed(U, 8, 0.25, 9.9, 1.25, '+x', 0x9aa3b4); nb.pillow(0.75, 0.6); W.noorBedHot = hot(U.group, 8.9, 0.6, 0.75, 1.9, 0.7, 1.0);
+  const nb = bed(U, 8, 0.25, 9.9, 1.25, '+x', 0x9aa3b4); nb.pillow(0.75, 0.6); W.laylaBedHot = hot(U.group, 8.9, 0.6, 0.75, 1.9, 0.7, 1.0);
   windowPane(U, 7.4, 1.6, 0.07, 1.2, 1.0, 'x');
   box(U.group, 1.4, 0.03, 0.28, 9.84, 1.4, 2.2, 0xe9e6df).rotation.y = Math.PI / 2;
   W.rabbit = new THREE.Group(); { const m = mat(0xb9a892); const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), m); b.scale.y = 1.2; W.rabbit.add(b);
     const hd = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), m); hd.position.y = 0.15; W.rabbit.add(hd);
     [-1, 1].forEach(s => { const e = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.12, 3, 6), m); e.position.set(s * 0.03, 0.27, 0); e.rotation.z = -s * 0.15; W.rabbit.add(e); }); }
   W.rabbit.visible = false; scene.add(W.rabbit);
+  W.rabbitHot = hot(U.group, 9.7, 1.55, 2.2, 0.5, 0.6, 0.6);
   const ch = chair(U, 5.7, 0.7, 90, 0xe9e6df);
   W.clothes = new THREE.Group(); [0x8a3d3a, 0x44506a, 0xd8d2c4, 0x56705c].forEach((c, i) => box(W.clothes, 0.3, 0.035, 0.26, 0, 0.49 + i * 0.037, 0, c)); W.clothes.position.set(5.7, 0, 0.7); U.group.add(W.clothes);
   W.clothesHot = hot(U.group, 5.7, 0.6, 0.7, 0.6, 0.6, 0.6); collider(U, 5.45, 0.45, 5.95, 0.95);
-  W.noorLamp = lamp(U, 7.5, 2.1, 1.6, 4.5, { night: false });
+  W.laylaLamp = lamp(U, 7.5, 2.1, 1.6, 4.5, { night: false });
   W.doorPivot = new THREE.Group(); W.doorPivot.position.set(6.02, 0, 3); U.group.add(W.doorPivot);
   W.door = box(W.doorPivot, 0.96, 2.05, 0.045, 0.48, 1.025, 0, 0xe4e0d6); box(W.doorPivot, 0.03, 0.03, 0.12, 0.86, 1.0, 0, 0x8c8f8a);
   W.doorCollider = collider(U, 6, 2.9, 7, 3.1); W.doorCollider.on = false;
@@ -223,7 +227,7 @@ export function buildWorld() {
   W.bathLamp = lamp(U, 3.2, 2.2, 1.5, 4, { night: false });
   // master bedroom
   const mb = bed(U, 7.6, 5.85, 9.9, 7.65, '+x', 0x6f7684); mb.pillow(6.3, 0.7); mb.pillow(7.2, 0.7);
-  W.thomasLump = box(U.group, 1.6, 0.26, 0.5, 8.75, 0.55, 7.2, 0x6f7684);
+  W.peterLump = box(U.group, 1.6, 0.26, 0.5, 8.75, 0.55, 7.2, 0x6f7684);
   windowPane(U, 9.93, 1.6, 6.9, 1.2, 1.0, 'z');
   box(U.group, 0.4, 0.45, 0.4, 9.7, 0.225, 5.45, 0x4a3f36);
   box(U.group, 0.6, 1.9, 1.8, 5.4, 0.95, 6.8, 0x5a4c40); collider(U, 5, 5.9, 5.72, 7.7);
@@ -310,10 +314,10 @@ export function buildWorld() {
 
   // ------------------------------------------------ cast
   W.girl = figure({ h: 1.24, coat: 0x8a8f9c, legs: 0x4a4f5c, hair: 0x4a3626, long: true, eyes: true });
-  W.small = figure({ h: 1.06, coat: 0xa33b2e, legs: 0x3a4a6a, hair: 0x4a3626, long: true, eyes: true }); // Noor at five, red coat
-  W.thomas = figure({ h: 1.82, coat: 0x4a5a52, legs: 0x2c3038, hair: 0x4a4038 });
+  W.small = figure({ h: 1.06, coat: 0xd9b23a, legs: 0x3a4a6a, hair: 0x4a3626, long: true, eyes: true }); // Layla at five, red coat
+  W.peter = figure({ h: 1.82, coat: 0x4a5a52, legs: 0x2c3038, hair: 0x4a4038 });
   W.mother = figure({ h: 1.6, coat: 0x7a5a6a, legs: 0x3a3438, hair: 0xb8b2aa });
   W.psych = figure({ h: 1.7, coat: 0x3e4a5a, legs: 0x2a2c32, hair: 0x6a4a3a, long: true });
-  [W.girl, W.small, W.thomas, W.mother, W.psych].forEach(f => { f.visible = false; scene.add(f); });
+  [W.girl, W.small, W.peter, W.mother, W.psych].forEach(f => { f.visible = false; scene.add(f); });
   return W;
 }

@@ -21,8 +21,8 @@ state.onPause = p => { if (ctx) (p ? ctx.suspend() : ctx.resume()); if (currentV
 // ---------- voice ----------
 let currentVoice = null;
 const FALLBACK = { // Web Speech settings when no audio file is present
-  esther_vo: { pitch: 1.0, rate: 0.9 }, esther: { pitch: 1.0, rate: 0.95 }, thomas: { pitch: 0.7, rate: 0.95 },
-  noor: { pitch: 1.7, rate: 0.85 }, noor_true: { pitch: 1.7, rate: 0.8 }, psych: { pitch: 0.9, rate: 0.88 }, mother: { pitch: 0.8, rate: 0.95 },
+  lisa_vo: { pitch: 1.0, rate: 0.9 }, lisa: { pitch: 1.0, rate: 0.95 }, peter: { pitch: 0.7, rate: 0.95 },
+  layla: { pitch: 1.7, rate: 0.85 }, layla_true: { pitch: 1.7, rate: 0.8 }, psych: { pitch: 0.9, rate: 0.88 }, mother: { pitch: 0.8, rate: 0.95 },
 };
 function showSub(who, text) {
   if (!opts.subtitles) return;
@@ -60,7 +60,7 @@ function speak(who, text) {
     if (!synth || !window.SpeechSynthesisUtterance) return setTimeout(resolve, est);
     const u = new SpeechSynthesisUtterance(text), f = FALLBACK[who] || {};
     const vs = synth.getVoices().filter(v => /^en/i.test(v.lang));
-    const male = who === 'thomas';
+    const male = who === 'peter';
     u.voice = vs.find(v => male ? /male|daniel|george|david|james/i.test(v.name) && !/female/i.test(v.name) : /female|samantha|kate|serena|zira|susan|karen/i.test(v.name)) || vs[0] || null;
     u.pitch = f.pitch || 1; u.rate = f.rate || 1;
     let done = false; const fin = () => { if (!done) { done = true; resolve(); } };

@@ -14,8 +14,8 @@ Saturday market, one ending and one hidden alternative.
 | Day One | Cook, serve her the mushrooms, clear the table. She is on the stairs when you turn round. | Proof 1 and 2. |
 | Night One | Open her door. She lies in the dark with her eyes open. | Proof 3. |
 | Day Two | Grandmother and the rabbit. Her folded laundry. "Mama?" The psychologist, and inside that session the market as the newspapers told it. Take her toothbrush. | Proof 4 and 5. The official story. |
-| Day Three | The envelope: 99.99 %. Burn it in the sink. Thomas finds the ash and sleeps on the couch. Then the market as it happened: put her on the bench, say the line, walk to the car, drive. | Proof 6. The truth, and the test that follows from it. |
-| Day Four | Thomas leaves. Sit down opposite her and ask. She gives the oranges answer. | Proof 7. Relief. |
+| Day Three | The envelope: 99.99 %. Burn it in the sink. Peter finds the ash and sleeps on the couch. Then the market as it happened: put her on the bench, say the line, walk to the car, drive. | Proof 6. The truth, and the test that follows from it. |
+| Day Four | Peter leaves. Sit down opposite her and ask. She gives the oranges answer. | Proof 7. Relief. |
 | Night Four | You wake and cannot move. She tells you. Lift her, carry her, lay her down, and then one switch. | Everything. |
 
 ## Where the build follows the concept
@@ -30,9 +30,9 @@ Saturday market, one ending and one hidden alternative.
 ## Where it deviates, and why
 
 **The order of the second flashback stays as in the concept.** It is tempting to think the truth about the market should be
-held back until the last night. It should not. The story itself tells the reader what Esther did before she sets the trap,
+held back until the last night. It should not. The story itself tells the reader what Lisa did before she sets the trap,
 and it has to: without knowing the real version, "you were buying oranges" is just a correct answer and the scene on Day
-Four means nothing. The twist is not what Esther did. It is that the girl knows, and lied for her. What must stay hidden
+Four means nothing. The twist is not what Lisa did. It is that the girl knows, and lied for her. What must stay hidden
 is the girl's motive, and nothing before Night Four shows it.
 
 **The 22 minutes are compressed to about a minute of driving.** A dashboard clock runs from 10:41 to 11:03 while you hold
@@ -47,8 +47,8 @@ notices on a first play. After "I could only count to twenty-nine" it is hard to
 **The denial ending is the same gesture reversed, and it is not signposted.** The concept has you refuse to listen during
 the confession, which contradicts the sleep paralysis in the same scene. Here you always hear her out and carry her to
 bed. Then the landing offers two things: the light switch, and her door. Closing the door is the denial ending. Night One
-tells you that Noor slept with the door open and the light on, so an attentive player knows what closing it means.
-My view: this ending weakens the piece and could be cut. The story works because Esther cannot get out of it.
+tells you that Layla slept with the door open and the light on, so an attentive player knows what closing it means.
+My view: this ending weakens the piece and could be cut. The story works because Lisa cannot get out of it.
 
 **The notebook is struck through at the end.** While you carry her, each line of proof is crossed out and replaced with
 what it really was. That is the story's last paragraph ("everything I had collected as proof, she had done for me")
@@ -61,21 +61,21 @@ turned into something the game does rather than says.
 Flagged so they can be removed if unwanted.
 
 - While you burn the letter, the girl is standing in the kitchen doorway. Nobody mentions it.
-- Thomas says "I saw the envelope. I know what it was." In the story he only finds the ash.
+- Peter says "I saw the envelope. I know what it was." In the story he only finds the ash.
 - A short exchange about her drawing on Day Four ("A house." "Whose house?" "Ours.").
-- Grandmother's lines about the rabbit, the psychologist's opening question, and the line Thomas reads aloud are written
+- Grandmother's lines about the rabbit, the psychologist's opening question, and the line Peter reads aloud are written
   for the game; the story only reports those scenes.
 
 ## Translation choices
 
 British English. The girl says "Mama" throughout, because the story hangs a whole proof on how she says that one word;
-Esther calls herself "Mummy". Subtitles name the girl as "The girl" until Night Four, and as "Noor" from her first
-whispered line. That is the only place the game tells you before Esther does.
+Lisa calls herself "Mummy". Subtitles name the girl as "The girl" until Night Four, and as "Layla" from her first
+whispered line. That is the only place the game tells you before Lisa does.
 
 ## Known weaknesses
 
 - **The voices are synthetic.** They are consistent and intelligible, but the girl is an adult voice pitched up, and the
-  last five minutes rest entirely on her. For anything beyond a prototype, record at least Noor and Esther with actors.
+  last five minutes rest entirely on her. For anything beyond a prototype, record at least Layla and Lisa with actors.
   Nobody has listened to these files critically yet.
 - **The visuals are a blockout.** Faceless figures and flat-shaded boxes. It reads as a deliberate style up to a point,
   but the house does not yet feel like a specific Dutch terraced house in autumn.

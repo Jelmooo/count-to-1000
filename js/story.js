@@ -38,38 +38,64 @@ function walk(fig, x, z, ms, y) {
 function turnHead(fig, yaw, ms = 700) { const h = fig.userData.head, a = h.rotation.y; return tween(ms, t => { h.rotation.y = a + (yaw - a) * t; }); }
 function free(height = 1.62, speed = 2.1) { Object.assign(player, { canMove: true, canLook: true, height, speed, sens: 1, limit: null, force: null }); }
 function seated(height, yawDeg, dy = 0.8, dp = 0.5, pitch = 0) { Object.assign(player, { canMove: false, canLook: true, height, sens: 1, force: null, yaw: yawDeg * Math.PI / 180, pitch, limit: { yaw: yawDeg * Math.PI / 180, pitch, dy, dp } }); }
-function hideCast() { [W.girl, W.small, W.thomas, W.mother, W.psych].forEach(f => { f.visible = false; pose(f, 'stand'); }); W.rabbit.visible = false; }
+function hideCast() { [W.girl, W.small, W.peter, W.mother, W.psych].forEach(f => { f.visible = false; pose(f, 'stand'); }); W.rabbit.visible = false; }
 function door(open, instant) { const a = W.doorPivot.rotation.y, b = open === true ? 1.75 : open === false ? 0 : open; W.doorCollider.on = b < 1.2; return instant || A() ? (W.doorPivot.rotation.y = b, Promise.resolve()) : tween(900, t => { W.doorPivot.rotation.y = a + (b - a) * t; }); }
 function begin(n) { clearInteractables(); setForced(null); hideCast(); objective(''); clockText(''); letter(false); allBedsOff(0.5); heartbeat(0); ensureProofs(n); if (camera.children.includes(W.girl)) camera.remove(W.girl); }
 
 const GREY = { outdoor: 0x8d9296, vignette: 0.55, filter: 'saturate(0.3) contrast(1.05)', grade: ['#5f7fa8', 0.25], exposure: 1.25 };
-const PROOFS = [
-  ['She ate the mushrooms. Noor would have cried at the smell.', 'She ate them for me.'],
-  ['She watches me. When I look, she looks away.', 'She was watching to see if I would stay.'],
-  ['She sleeps with the door shut, in the dark. She never calls.', 'So that she would never wake me again.'],
-  ['She never cries. She folds her clothes. She asks for nothing.', 'So that she would be no trouble.'],
-  ['She says “Mama” like a word in a foreign language.', 'She was not sure she was still allowed to.'],
-  ['A result can be made to come out right.', 'It was right.'],
-  ['She gave the newspaper story. She learned it.', 'She kept my secret.'],
-];
-function ensureProofs(n) { if (proofs.length > n) resetProofs(); while (proofs.length < n) proof(...PROOFS[proofs.length], true); }
-function addProof() { if (proofs.length < PROOFS.length) proof(...PROOFS[proofs.length]); }
-const cold = () => [0.1, 0.2, 0.3, 0.42, 0.55, 0.65, 0.8, 1][proofs.length];
+const PROOFS = {
+  mushrooms: ['She ate the mushrooms. Layla would have cried at the smell.', 'She ate them for me.'],
+  watches: ['She watches me. When I look, she looks away.', 'She was watching to see if I would stay.'],
+  sleeps: ['She sleeps with the door shut, in the dark. She never calls.', 'So that she would never wake me again.'],
+  laundry: ['She folds her own clothes. Four months, and she has not cried once.', 'So that she would be no trouble.'],
+  bed: ['She makes her own bed.', 'So that I would have nothing to do for her.'],
+  rabbit: ['The rabbit stays on the shelf.', 'She did not think she was allowed to need him.'],
+  shoes: ['Her shoes stand side by side.', 'So that there would be nothing to shout about.'],
+  drawing: ['She colours inside the lines.', 'She drew the house she wanted to stay in.'],
+  mama: ['She says “Mama” like a word in a foreign language.', 'She was not sure she was still allowed to.'],
+  result: ['A result can be made to come out right.', 'It was right.'],
+  oranges: ['She gave the newspaper story. She learned it.', 'She kept my secret.'],
+};
+const UPTO = { intro: [], day1: [], night1: ['mushrooms', 'watches'], day2: ['mushrooms', 'watches', 'sleeps'] };
+UPTO.day3 = [...UPTO.day2, 'laundry', 'bed', 'rabbit', 'mama']; UPTO.truth = [...UPTO.day3, 'result']; UPTO.day4 = UPTO.truth; UPTO.night4 = [...UPTO.truth, 'oranges'];
+let first = true;
+function ensureProofs(ch) { if (!first) return; first = false; resetProofs(); UPTO[ch].forEach(k => proof(...PROOFS[k], true)); }
+function addProof(k) { if (!proofs.some(p => p.text === PROOFS[k][0])) proof(...PROOFS[k]); }
+const cold = () => Math.min(1, 0.1 + proofs.length * 0.09);
+
+// Free search: any three of five, in any order, on both floors.
+async function stairs(up) { await fade(true, 450); teleport(up ? 'up' : 'ground', up ? 1.8 : 1.9, up ? 4 : 2.7, up ? -90 : 0); await fade(false, 450); }
+function search(need = 3) {
+  const clues = [
+    [W.shoesHot, 'Look at her shoes', ['e_c_shoes'], 'shoes'], [W.drawingHot, 'Look at the drawing', ['e_c_drawing'], 'drawing'],
+    [W.clothesHot, 'Look at her laundry', ['e_d2_cried', 'e_d2_folds'], 'laundry'], [W.laylaBedHot, 'Look at her bed', ['e_c_bed'], 'bed'], [W.rabbitHot, 'Look at the rabbit', ['e_c_rabbit'], 'rabbit'],
+  ];
+  return new Promise(async res => {
+    let found = 0; const show = () => objective(`Find proof that she is not Layla  ${found}/${need}`); show();
+    if (A()) { for (const c of clues.slice(2)) { for (const l of c[2]) await say(l); addProof(c[3]); } objective(''); return res(); }
+    const its = [], all = on => its.forEach(i => (i.on = on));
+    const add = (obj, prompt, fn) => { const it = interactable(obj, prompt, async () => { all(false); await fn(it); if (found >= need) { its.forEach(i => i.remove()); objective(''); res(); } else all(true); }, 2.4); its.push(it); return it; };
+    clues.slice(0, 2).forEach(c => add(c[0], c[1], async it => { its.splice(its.indexOf(it), 1); it.remove(); for (const l of c[2]) await say(l); addProof(c[3]); found++; show(); }));
+    add(W.stairsUp, 'Go upstairs', () => stairs(true));
+    clues.slice(2).forEach(c => add(c[0], c[1], async it => { its.splice(its.indexOf(it), 1); it.remove(); for (const l of c[2]) await say(l); addProof(c[3]); found++; show(); }));
+    add(W.stairsDown, 'Go downstairs', () => stairs(false));
+  });
+}
 
 // =====================================================================
 const chapters = {
   async intro() {
-    begin(0); cut(true); bed('room', 0.12); await wait(1200);
+    begin('intro'); cut(true); bed('room', 0.12); await wait(1200);
     await say('e_intro1'); await say('e_intro2', { gap: 900 }); await say('e_intro3', { gap: 1200 });
   },
 
   async day1() {
-    begin(0); cut(true); await card('Day One', 'Four months after she came home');
+    begin('day1'); cut(true); await card('Day One', 'Four months after she came home');
     const on = [W.kitchenLamp, W.hallLamp, W.livingLamp];
     mood({ dusk: true, cold: cold(), on }); bed('room', 0.14); ticking(0.012);
     teleport('ground', 5.3, 6.5, -150, -22); free();
     W.plates.forEach(p => (p.visible = false)); W.food.forEach(f => (f.visible = false)); W.fork.visible = false; W.drawing.visible = false; W.ash.visible = false; W.blanket.visible = false; W.envelope.visible = false;
-    place(W.thomas, W.ground, 7.5, 5.8, -90); pose(W.thomas, 'sit');
+    place(W.peter, W.ground, 7.5, 5.8, -90); pose(W.peter, 'sit');
     await fade(false, 2000);
     objective('Finish the dinner');
     await use(W.panHot, 'Stir the mushrooms'); objective('');
@@ -85,7 +111,7 @@ const chapters = {
     W.food[0].visible = false; W.fork.visible = true;
     await say('e_d1_eats'); await say('n_d1_leave'); await say('t_d1_ofcourse');
     pose(W.girl, 'stand'); W.girl.position.set(5.9, 0, 5.0); await walk(W.girl, 3.4, 5.5, 2600); await walk(W.girl, 2.2, 5.2, 900); W.girl.visible = false;
-    addProof(); mood({ dusk: true, cold: cold(), on });
+    addProof('mushrooms'); mood({ dusk: true, cold: cold(), on });
     await say('e_d1_say'); await say('t_d1_changed'); sfx('thread'); await say('e_d1_opposite');
     objective('Clear the table');
     await use(W.tableHot, 'Clear the plates'); W.plates.forEach(p => (p.visible = false)); W.food.forEach(f => (f.visible = false)); W.fork.visible = false;
@@ -98,15 +124,15 @@ const chapters = {
       if (r === 'up') return;
       await turnHead(W.girl, 1.3, 500); await wait(500);
       await walk(W.girl, 0.6, 7.4, 2400, 2.5); W.girl.visible = false;
-      await say('e_d1_watches'); await say('e_d1_away'); addProof();
+      await say('e_d1_watches'); await say('e_d1_away'); addProof('watches');
       await up;
     });
-    if (proofs.length < 2) addProof();
+    addProof('watches');
     await fade(true);
   },
 
   async night1() {
-    begin(2); cut(true); await card('Night', '', 1800);
+    begin('night1'); cut(true); await card('Night', '', 1800);
     mood({ night: true, cold: cold(), on: [] }); bed('night', 0.16); ticking(0.02);
     teleport('up', 6.5, 4.45, 0); free(1.62, 1.6); door(false, true);
     place(W.girl, W.up, 8.32, 0.75, -90, 0.5); pose(W.girl, 'lie'); W.girl.userData.eyeMat.color.set(0x4a5058);
@@ -116,7 +142,7 @@ const chapters = {
     await use(W.door, 'Open her door', 2.0); sfx('click'); await door(true); objective('');
     await say('e_n1_shut');
     await looking(headPos(W.girl), { deg: 16, hold: 0.8, maxDist: 4.2 });
-    await wait(900); await say('e_n1_dark'); addProof();
+    await wait(900); await say('e_n1_dark'); addProof('sleeps');
     objective('Go back to bed');
     await until(() => player.z > 5.4, [6.5, 6.2]); objective('');
     W.girl.userData.eyeMat.color.set(0x1c1a18);
@@ -124,7 +150,7 @@ const chapters = {
   },
 
   async day2() {
-    begin(3); cut(true); await card('Day Two');
+    begin('day2'); cut(true); await card('Day Two');
     mood({ cold: cold(), on: [W.livingLamp] }); bed('room', 0.14); ticking(0.014);
     teleport('ground', 4.6, 2.5, -75, -5); free();
     place(W.mother, W.ground, 6.75, 0.72, 0); pose(W.mother, 'sitlow');
@@ -135,19 +161,19 @@ const chapters = {
     await tween(900, t => W.rabbit.position.set(6.7 - 0.3 * t, 0.75 - 0.05 * t, 1.02 + 0.3 * t));
     await say('n_d2_thanks'); await wait(500);
     W.mother.userData.head.rotation.y = -0.9; await say('m_d2_miracle');
-    objective('Fetch the laundry from her room');
-    await use(W.stairsUp, 'Go upstairs'); await fade(true, 700);
-    // upstairs
-    hideCast(); mood({ cold: cold(), on: [] }); teleport('up', 1.8, 4, -90); door(true, true);
-    W.up.group.add(W.rabbit); W.rabbit.position.set(9.84, 1.51, 2.2); W.rabbit.rotation.y = -Math.PI / 2; W.rabbit.visible = true;
-    W.clothes.visible = true; W.brush.visible = true;
-    await fade(false, 700);
-    await use(W.clothesHot, 'Pick up her laundry'); W.clothes.visible = false; objective('');
-    await say('e_d2_cried'); await say('e_d2_folds'); addProof(); mood({ cold: cold(), on: [] });
-    place(W.girl, W.up, 6.5, 3.2, 0); faceTo(W.girl, player.x - 100, player.z);
-    await say('n_d2_mama'); sfx('thread'); await say('e_d2_mama'); addProof();
+    W.rabbit.visible = false; await walk(W.girl, 4.2, 1.6, 1800); await walk(W.girl, 2.4, 2.0, 1200); W.girl.visible = false; W.rabbit.visible = true;
+    W.up.group.add(W.rabbit); W.rabbit.position.set(9.84, 1.51, 2.2); W.rabbit.rotation.y = -Math.PI / 2;
+    W.clothes.visible = true; W.brush.visible = true; W.drawing.visible = true; door(true, true);
+    await say('e_c_start');
+    await search();
+    await say('e_c_enough'); mood({ cold: cold(), on: [W.livingLamp] });
+    // wherever you are, she is in the nearest doorway
+    const spots = activeArea.name === 'up' ? [[6.5, 3.2], [3.4, 4.0]] : [[3.3, 5.6], [3.3, 1.6]];
+    const px = player.x - activeArea.ox, far = spots.sort((a, b) => Math.hypot(b[0] - px, b[1] - player.z) - Math.hypot(a[0] - px, a[1] - player.z))[0];
+    place(W.girl, activeArea, far[0], far[1], 0); faceTo(W.girl, px, player.z);
+    await say('n_d2_mama'); sfx('thread'); await say('e_d2_mama'); addProof('mama');
     await looking(headPos(W.girl), { hold: 0.4, timeout: 5 });
-    await turnHead(W.girl, 1.2, 500); await walk(W.girl, 4.8, 4.0, 1400); W.girl.visible = false;
+    await turnHead(W.girl, 1.2, 500); await wait(600); W.girl.visible = false;
     await wait(800); await fade(true);
     // the psychologist
     hideCast(); await card('That week', 'Dr. Vermeer, two o’clock', 2200);
@@ -170,9 +196,9 @@ const chapters = {
     await say('e_d2_nod'); await fade(true);
     // evening
     hideCast(); await card('Evening', '', 1600);
-    mood({ dusk: true, cold: cold(), on: [W.landingLamp, W.noorLamp] }); bed('room', 0.12); ticking(0.014);
+    mood({ dusk: true, cold: cold(), on: [W.landingLamp, W.laylaLamp] }); bed('room', 0.12); ticking(0.014);
     teleport('up', 1.8, 4, -90); free(); door(0.45, true);
-    place(W.thomas, W.up, 8.6, 1.75, 180); pose(W.thomas, 'sitlow');
+    place(W.peter, W.up, 8.6, 1.75, 180); pose(W.peter, 'sitlow');
     place(W.girl, W.up, 8.32, 0.75, -90, 0.5); pose(W.girl, 'lie');
     await fade(false, 1500);
     await reach(6.4, 3.7, 1.3);
@@ -203,7 +229,7 @@ const chapters = {
   },
 
   async day3() {
-    begin(5); cut(true); await card('Day Three', 'Tuesday');
+    begin('day3'); cut(true); await card('Day Three', 'Tuesday');
     mood({ cold: cold(), on: [] }); bed('room', 0.14); ticking(0.018);
     teleport('ground', 1.9, 2.7, 10, -20); free();
     W.envelope.visible = true; W.ash.visible = false; W.flame.visible = false; W.blanket.visible = false; W.drawing.visible = false;
@@ -212,7 +238,7 @@ const chapters = {
     await use(W.envelopeHot, 'Pick up the envelope'); W.envelope.visible = false; sfx('paper');
     letter(true); await say('e_d3_result'); await press('Put it down'); letter(false);
     sfx('thread'); await say('e_d3_mistakes');
-    addProof(); mood({ cold: cold(), on: [] });
+    addProof('result'); mood({ cold: cold(), on: [] });
     objective('Burn it');
     await use(W.drawerHot, 'Take the lighter'); sfx('click');
     await use(W.sinkHot, 'Burn the letter'); objective('');
@@ -225,24 +251,24 @@ const chapters = {
     await looking(headPos(W.girl), { hold: 0.5, timeout: 14 });
     await wait(700); await turnHead(W.girl, -1.2, 500); await walk(W.girl, 2.0, 5.0, 1300); W.girl.visible = false;
     await wait(1200); await fade(true);
-    // Thomas finds the ash
+    // Peter finds the ash
     hideCast(); await card('Evening', '', 1600);
     const on = [W.kitchenLamp]; mood({ dusk: true, cold: cold(), on });
     teleport('ground', 4.5, 5.6, -100, -3); seated(1.62, -100, 0.7, 0.4);
-    place(W.thomas, W.ground, 8.2, 6.95, 0);
+    place(W.peter, W.ground, 8.2, 6.95, 0);
     await fade(false, 1500); await wait(1200);
-    faceTo(W.thomas, 4.5, 5.6);
+    faceTo(W.peter, 4.5, 5.6);
     await say('t_d3_ash');
     await choice(['“Nothing.”', '“A letter.”', '(Say nothing.)']);
     await wait(900); await say('t_d3_ash2'); await wait(600); await fade(true);
     mood({ night: true, cold: cold(), on: [] }); bed('night', 0.14);
     teleport('ground', 3.7, 1.6, -80, -8); seated(1.62, -80, 0.6, 0.35);
-    place(W.thomas, W.ground, 6.35, 0.62, 90, 0.48); pose(W.thomas, 'lie'); W.blanket.visible = true;
+    place(W.peter, W.ground, 6.35, 0.62, 90, 0.48); pose(W.peter, 'lie'); W.blanket.visible = true;
     await fade(false, 1500); await say('e_d3_couch'); await wait(1200); await fade(true);
     // morning
     hideCast(); W.blanket.visible = false; mood({ cold: cold(), on: [] }); bedOff('night'); bed('room', 0.14);
     teleport('ground', 4.5, 5.6, -100, -3); seated(1.62, -100, 0.7, 0.4);
-    place(W.thomas, W.ground, 6.9, 6.95, 0);
+    place(W.peter, W.ground, 6.9, 6.95, 0);
     await fade(false, 1500); await wait(1500);
     await say('t_d3_forgive'); await wait(1200);
     sfx('thread'); await say('e_d3_test1'); await say('e_d3_test2', { gap: 900 });
@@ -252,7 +278,7 @@ const chapters = {
 
   // Flashback 2: what happened.
   async truth() {
-    begin(6); cut(true); ticking(0);
+    begin('truth'); cut(true); ticking(0);
     mood(GREY); bed('market', 0.34);
     teleport('market', 11.2, 22.6, 115, -14); free(1.62, 1.9);
     place(W.small, W.market, 10.2, 23.0, 0); faceTo(W.small, 11.2, 22.6);
@@ -309,14 +335,14 @@ const chapters = {
   },
 
   async day4() {
-    begin(6); cut(true); await card('Day Four');
+    begin('day4'); cut(true); await card('Day Four');
     mood({ cold: cold(), on: [] }); bed('room', 0.14); ticking(0.022);
     teleport('ground', 4.7, 6.9, -110, -6); free();
     W.drawing.visible = true; W.ash.visible = false; W.envelope.visible = false; W.blanket.visible = false;
     place(W.girl, W.ground, 6.5, 5.12, 0); pose(W.girl, 'sit'); W.girl.userData.head.rotation.x = 0.4;
-    place(W.thomas, W.ground, 3.35, 5.6, 90);
+    place(W.peter, W.ground, 3.35, 5.6, 90);
     await fade(false, 2000);
-    await say('t_d4_shop'); await walk(W.thomas, 1.6, 4.2, 1500); await walk(W.thomas, 1.5, 0.8, 2200); W.thomas.visible = false; sfx('door');
+    await say('t_d4_shop'); await walk(W.peter, 1.6, 4.2, 1500); await walk(W.peter, 1.5, 0.8, 2200); W.peter.visible = false; sfx('door');
     objective('Sit down with her');
     await use(W.seatHot, 'Sit down opposite her', 2.4); objective('');
     await fade(true, 400); teleport('ground', 6.5, 6.4, 0, -6); seated(1.2, 0, 0.75, 0.45, -0.1); await fade(false, 400);
@@ -334,12 +360,12 @@ const chapters = {
     await say('n_d4_oranges', { gap: 900 });
     heartbeat(64, 0.4); ticking(0);
     mood({ cold: 0.35, on: [], vignette: 0.05, exposure: 1.25 });
-    await say('e_d4_relief1'); heartbeat(52, 0.25); await say('e_d4_relief2'); heartbeat(0); addProof(); await say('e_d4_relief3', { gap: 1500 });
+    await say('e_d4_relief1'); heartbeat(52, 0.25); await say('e_d4_relief2'); heartbeat(0); addProof('oranges'); await say('e_d4_relief3', { gap: 1500 });
     await fade(true, 2500);
   },
 
   async night4() {
-    begin(7); cut(true); await wait(1500);
+    begin('night4'); cut(true); await wait(1500);
     mood({ night: true, cold: 1, on: [], vignette: 0.95 }); bed('night', 0.16); ticking(0.03);
     teleport('up', 8.95, 6.25, 0); door(true, true);
     Object.assign(player, { canMove: false, canLook: true, height: 0.74, sens: 0.12, force: null, yaw: 0.05, pitch: 0.22, limit: { yaw: 0.05, pitch: 0.24, dy: 0.2, dp: 0.14 } });
@@ -362,8 +388,8 @@ const chapters = {
     await fade(false, 900);
     objective('Carry her to her bed');
     const vo = (async () => { await say('e_n4_lift', { gap: 900 }); await say('e_n4_proof', { gap: 600 }); await say('e_n4_watch'); })();
-    const strikes = (async () => { await wait(9000); for (let i = 0; i < proofs.length; i++) { strike(i); await wait(3300); } })();
-    await use(W.noorBedHot, 'Lay her down', 2.6); objective('');
+    const strikes = (async () => { await wait(9000); for (let i = 0; i < proofs.length; i++) { strike(i); await wait(2700); } })();
+    await use(W.laylaBedHot, 'Lay her down', 2.6); objective('');
     await fade(true, 600);
     camera.remove(W.girl); W.girl.rotation.set(0, 0, 0); place(W.girl, W.up, 8.32, 0.75, -90, 0.5); pose(W.girl, 'lie');
     teleport('up', 8.6, 1.9, 150, -30); free(1.62, 1.3);

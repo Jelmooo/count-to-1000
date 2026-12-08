@@ -14,11 +14,11 @@ import argparse, json, os, subprocess, sys, tempfile
 
 # voice, speed, pitch shift in semitones, gain (dB)
 CAST = {
-    "esther_vo": ("bf_emma", 0.90, 0, 0),
-    "esther":    ("bf_emma", 0.95, 0, 0),
-    "thomas":    ("bm_george", 0.95, 0, 0),
-    "noor":      ("af_nicole", 0.90, 3.0, 2),
-    "noor_true": ("af_nicole", 0.82, 3.0, 2),
+    "lisa_vo": ("bf_emma", 0.90, 0, 0),
+    "lisa":    ("bf_emma", 0.95, 0, 0),
+    "peter":    ("bm_george", 0.95, 0, 0),
+    "layla":      ("af_nicole", 0.90, 3.0, 2),
+    "layla_true": ("af_nicole", 0.82, 3.0, 2),
     "psych":     ("bf_isabella", 0.90, 0, 0),
     "mother":    ("bf_alice", 0.95, -1.5, 0),
 }

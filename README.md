@@ -1,6 +1,6 @@
 # Count to a Thousand
 
-A short first-person psychological thriller for the browser (about twenty minutes). You play Esther. Your daughter
+A short first-person psychological thriller for the browser (about twenty minutes). You play Lisa. Your daughter
 disappeared at five and came home at eight, and you are the only one who knows the child in your house is not her.
 
 Based on the Dutch short story *Tot duizend*. No jump scares, no monsters. Every line is voiced and subtitled.
