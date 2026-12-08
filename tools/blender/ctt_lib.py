@@ -33,7 +33,17 @@ def coll(name, parent=None):
         (parent or bpy.context.scene.collection).children.link(c)
     return c
 
+def _box_uv(bm, loc):
+    """UVs in metres, projected along each face's dominant axis, so a texture has the same real size on every surface."""
+    uv = bm.loops.layers.uv.verify(); ox, oy, oz = loc
+    for f in bm.faces:
+        n = f.normal; ax = max(range(3), key=lambda i: abs(n[i]))
+        for l in f.loops:
+            x, y, z = l.vert.co.x + ox, l.vert.co.y + oy, l.vert.co.z + oz
+            l[uv].uv = (x, y) if ax == 2 else ((y, z) if ax == 0 else (x, z))
+
 def _finish(name, bm, m, col, loc=(0, 0, 0), smooth=False):
+    bm.normal_update(); _box_uv(bm, loc)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     if smooth:
         for p in me.polygons: p.use_smooth = True
