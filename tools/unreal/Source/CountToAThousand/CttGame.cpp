@@ -54,7 +54,7 @@ static TSharedPtr<FJsonObject> LoadJson(const FString& Name)
 {
 	FString Text;
 	TSharedPtr<FJsonObject> Obj;
-	if (FFileHelper::LoadFileToString(Text, *(FPaths::ProjectContentDir() / TEXT("Data") / Name)))
+	if (FFileHelper::LoadFileToString(Text, *(FPaths::ProjectDir() / TEXT("Data") / Name)))
 	{
 		FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Obj);
 	}
@@ -122,6 +122,8 @@ void ACttDirector::BeginPlay()
 			if (Steps[i]->GetStringField(TEXT("k")) == TEXT("chapter") && Steps[i]->GetStringField(TEXT("id")) == Start) { Index = i - 1; break; }
 		}
 	}
+	bWalk = FParse::Param(FCommandLine::Get(), TEXT("CttWalk"));
+	if (bWalk) { bAuto = true; Fade = FadeFrom = FadeTo = 0.f; Log(TEXT("walk test")); return; }
 	Log(FString::Printf(TEXT("begin steps=%d hots=%d figures=%d auto=%d"), Steps.Num(), Hots.Num(), Figures.Num(), bAuto ? 1 : 0));
 	Advance();
 }
@@ -407,9 +409,50 @@ bool ACttDirector::Done(const FJsonObject& S, float Dt)
 	return true;   // everything else is instant
 }
 
+// -CttWalk: walks the pawn with real movement input up and down the stairs, so a blocked route shows up without a human.
+void ACttDirector::WalkTick(float Dt)
+{
+	static const FVector Route[] = {
+		FVector(220, 300, 100), FVector(150, 70, 100), FVector(65, 70, 100), FVector(65, 455, 380), FVector(300, 455, 380),
+		FVector(65, 455, 380), FVector(65, 70, 100), FVector(220, 300, 100) };
+	const int32 Count = UE_ARRAY_COUNT(Route);
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	if (!Pawn) { return; }
+	WalkTime += Dt;
+	if (WalkLeg == 0) { Pawn->SetActorLocation(Route[0], false, nullptr, ETeleportType::TeleportPhysics); WalkLeg = 1; WalkLegTime = 0.f; return; }
+	const FVector P = Pawn->GetActorLocation();
+	WalkLegTime += Dt;
+	bool bFail = WalkLegTime > 25.f;
+	if (WalkLeg < Count && !bFail)
+	{
+		FVector To = Route[WalkLeg] - P; To.Z = 0.f;
+		if (To.Size() < 25.f)
+		{
+			const bool bHeight = FMath::Abs(P.Z - Route[WalkLeg].Z) < 60.f;
+			Log(FString::Printf(TEXT("walk leg %d reached at %.0f %.0f %.0f %s"), WalkLeg, P.X, P.Y, P.Z, bHeight ? TEXT("ok") : TEXT("WRONG HEIGHT")));
+			if (!bHeight) { bFail = true; }
+			if (WalkLeg == 3 || WalkLeg == 4) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("ctt_shots/walk_%d.png"), WalkLeg), true, false); }
+			++WalkLeg; WalkLegTime = 0.f;
+		}
+		else
+		{
+			const FVector Dir = To.GetSafeNormal();
+			PC->SetControlRotation(FRotator(-10.f, Dir.Rotation().Yaw, 0.f));
+			Pawn->AddMovementInput(Dir, 1.f);
+			WalkLogTime += Dt;
+			if (WalkLogTime > 1.f) { WalkLogTime = 0.f; Log(FString::Printf(TEXT("walk leg %d at %.0f %.0f %.0f"), WalkLeg, P.X, P.Y, P.Z)); }
+		}
+	}
+	if (bFail) { Log(FString::Printf(TEXT("WALK FAIL leg %d stuck at %.0f %.0f %.0f"), WalkLeg, P.X, P.Y, P.Z)); }
+	else if (WalkLeg >= Count) { Log(FString::Printf(TEXT("WALK OK in %.0f s"), WalkTime)); }
+	if (bFail || WalkLeg >= Count) { bWalk = false; SetActorTickEnabled(false); FPlatformMisc::RequestExit(false); }
+}
+
 void ACttDirector::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (bWalk) { WalkTick(Dt); return; }
 	if (FadeT < FadeDur) { FadeT = FMath::Min(FadeDur, FadeT + Dt); Fade = FMath::Lerp(FadeFrom, FadeTo, FMath::SmoothStep(0.f, 1.f, FadeT / FadeDur)); }
 	else { Fade = FadeTo; }
 	if (NoteTimer > 0.f) { NoteTimer -= Dt; if (NoteTimer <= 0.f) { Note.Reset(); } }

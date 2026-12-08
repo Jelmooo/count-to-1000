@@ -34,6 +34,19 @@ def prop(name, parts):
 def B(size, c, m, bevel=0.006): return box("p", size, c, m, TMP, bevel=bevel, origin=(0, 0, 0))
 def Cy(r, h, c, m, axis='Z', r2=None, segs=20):
     o = cyl("p", r, h, (0, 0, 0), m, TMP, segs=segs, r2=r2, axis=axis); o.data.transform(Matrix.Translation(c)); return o
+def Lathe(profile, m, segs=32):
+    """Solid of revolution about Z from (radius, height) points, listed bottom centre -> outside -> inside."""
+    bm = bmesh.new(); rings = []
+    for r, h in profile:
+        rings.append([bm.verts.new((0, 0, h))] if r < 1e-6 else [bm.verts.new((r * math.cos(2 * math.pi * k / segs), r * math.sin(2 * math.pi * k / segs), h)) for k in range(segs)])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(segs):
+            k2 = (k + 1) % segs
+            if len(a) == 1: bm.faces.new((a[0], b[k2], b[k]))
+            elif len(b) == 1: bm.faces.new((a[k], a[k2], b[0]))
+            else: bm.faces.new((a[k], a[k2], b[k2], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _finish("p", bm, m, TMP, (0, 0, 0), smooth=True)
 def S(r, c, m, scale=(1, 1, 1)):
     o = sphere("p", r, (0, 0, 0), m, TMP, scale=scale); o.data.transform(Matrix.Translation(c)); return o
 def legs(w, d, h, m, t=0.045, inset=0.04):
@@ -57,17 +70,20 @@ parts = [B((4.6, 0.58, 0.1), (0, 0.01, 0.05), P["black"], 0), B((4.6, 0.6, 0.78)
          B((4.6, 0.02, 0.56), (0, 0.29, 1.2), P["white"], 0), B((4.6, 0.34, 0.7), (0, 0.13, 1.85), P["cab"], 0.003)]
 for i in range(8):
     x = -2.3 + 0.2875 + i * 0.575
-    if i not in (1, 2): parts.append(B((0.555, 0.018, 0.7), (x, -0.305, 0.5), P["cab"], 0.004)); parts.append(B((0.14, 0.02, 0.012), (x, -0.325, 0.8), P["steel"], 0.002))
+    if i not in (5, 6): parts.append(B((0.555, 0.018, 0.7), (x, -0.305, 0.5), P["cab"], 0.004)); parts.append(B((0.14, 0.02, 0.012), (x, -0.325, 0.8), P["steel"], 0.002))
     parts.append(B((0.555, 0.018, 0.66), (x, -0.045, 1.85), P["cab"], 0.004)); parts.append(B((0.012, 0.02, 0.12), (x + 0.22, -0.06, 1.6), P["steel"], 0.002))
-# oven under the hob (unit 1-2), hob, extractor
-parts += [B((0.6, 0.02, 0.6), (-1.3, -0.305, 0.52), P["black"], 0.004), B((0.46, 0.03, 0.02), (-1.3, -0.33, 0.76), P["steel"], 0.003),
-          B((0.58, 0.5, 0.01), (-1.3, -0.02, 0.925), P["black"], 0.002), B((0.6, 0.45, 0.08), (-1.3, 0.06, 1.46), P["steel"], 0.006)]
-parts += [Cy(0.085, 0.004, (-1.3 + sx * 0.14, -0.02 + sy * 0.12, 0.932), P["top"], segs=24) for sx in (-1, 1) for sy in (-1, 1)]
+# oven under the hob (units 5-6), hob, extractor. Placed turned 180, so local +x is game x below 7.2:
+# hob at game x 5.9, sink at game x 8.2, where the story expects them
+parts += [B((0.6, 0.02, 0.6), (1.3, -0.305, 0.52), P["black"], 0.004), B((0.46, 0.03, 0.02), (1.3, -0.33, 0.76), P["steel"], 0.003),
+          B((0.58, 0.5, 0.01), (1.3, -0.02, 0.925), P["black"], 0.002), B((0.6, 0.45, 0.08), (1.3, 0.06, 1.46), P["steel"], 0.006)]
+parts += [Cy(0.085, 0.004, (1.3 + sx * 0.14, -0.02 + sy * 0.12, 0.932), P["top"], segs=24) for sx in (-1, 1) for sy in (-1, 1)]
 # sink and tap
-parts += [B((0.62, 0.44, 0.012), (1.0, -0.02, 0.925), P["steel"], 0.004), B((0.5, 0.32, 0.01), (1.0, -0.03, 0.905), P["black"], 0),
-          Cy(0.014, 0.26, (1.0, 0.2, 1.05), P["steel"]), Cy(0.012, 0.18, (1.0, 0.11, 1.18), P["steel"], axis='Y')]
+parts += [B((0.62, 0.44, 0.012), (-1.0, -0.02, 0.925), P["steel"], 0.004), B((0.5, 0.32, 0.01), (-1.0, -0.03, 0.905), P["black"], 0),
+          Cy(0.014, 0.26, (-1.0, 0.2, 1.05), P["steel"]), Cy(0.012, 0.18, (-1.0, 0.11, 1.18), P["steel"], axis='Y')]
 L["kitchen"] = prop("SM_KitchenRun", parts)
-L["pan"] = prop("SM_FryingPan", [Cy(0.15, 0.05, (0, 0, 0.025), P["black"], r2=0.13, segs=28), B((0.2, 0.025, 0.018), (0.24, 0, 0.04), P["black"], 0.004), Cy(0.125, 0.012, (0, 0, 0.04), P["mush"], segs=24)])
+# frying pan: a real open pan (lathed wall with an inside), handle, a little food in it
+L["pan"] = prop("SM_FryingPan", [Lathe([(0, 0), (0.115, 0), (0.15, 0.05), (0.143, 0.052), (0.11, 0.008), (0, 0.008)], P["black"]),
+                                 B((0.2, 0.025, 0.014), (0.245, 0, 0.05), P["black"], 0.004), Cy(0.1, 0.008, (0, 0, 0.012), P["mush"], segs=24)])
 L["fridge"] = prop("SM_Fridge", [B((0.6, 0.62, 1.85), (0, 0, 0.925), P["steel"], 0.01), B((0.02, 0.02, 0.5), (-0.24, -0.325, 1.3), P["black"], 0.004), B((0.6, 0.004, 0.006), (0, -0.312, 0.75), P["black"], 0)])
 L["phone"] = prop("SM_Phone", [B((0.072, 0.148, 0.009), (0, 0, 0.0045), P["black"], 0.003)])
 L["lighter"] = prop("SM_Lighter", [B((0.024, 0.012, 0.06), (0, 0, 0.03), P["brush1"], 0.003), B((0.02, 0.012, 0.014), (0, 0, 0.067), P["steel"], 0.002)])

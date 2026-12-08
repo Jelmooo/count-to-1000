@@ -63,8 +63,8 @@ the project. Paths at the top of the script point at `Documents\CountToAThousand
 ## Unreal story runtime
 
 `tools/unreal/Source/` is the project's C++ module (copy it to `<project>/Source`). `ACttGameMode` spawns `ACttDirector`,
-which plays `Content/Data/story_unreal.json` step by step: voice lines with subtitles, objectives, interactions at the
-hot spots in `Content/Data/hotspots_unreal.json`, fades, notes, choices. The step list is not written by hand: it is a
+which plays `Data/story_unreal.json` step by step: voice lines with subtitles, objectives, interactions at the
+hot spots in `Data/hotspots_unreal.json`, fades, notes, choices. The step list is not written by hand: it is a
 recorded run of the browser game (`tools/unreal/trace_canon.json`) converted by `tools/unreal/make_story.py`, so the
 browser version stays the source of the script. `setup_story.py` imports the placeholder figures and sets the game mode.
 
