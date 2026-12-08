@@ -63,6 +63,8 @@ for m in bpy.data.materials:
     if not b: continue
     manifest["materials"][m.name] = {"color": list(b.inputs["Base Color"].default_value)[:3], "rough": b.inputs["Roughness"].default_value,
         "metal": b.inputs["Metallic"].default_value, "emit": b.inputs["Emission Strength"].default_value, "alpha": b.inputs["Alpha"].default_value}
+    maps = {k[3:]: m[k] for k in m.keys() if k.startswith("ph_")}   # scanned models bring their own texture files
+    if maps: manifest["materials"][m.name]["maps"] = maps
 json.dump(manifest, open(os.path.join(EXP, "manifest.json"), "w"), indent=1)
 n["doors"] = len(manifest["doors"]); n["lamps"] = len(manifest["lamps"]); n["materials"] = len(manifest["materials"])
 result = n

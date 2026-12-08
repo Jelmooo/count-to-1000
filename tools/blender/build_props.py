@@ -150,6 +150,19 @@ L["toilet"] = prop("SM_Toilet", [B((0.38, 0.2, 0.38), (0, 0.2, 0.6), P["ceramic"
 
 # ================================================================ placement (game coordinates)
 # rot: 0 keeps the prop front facing Blender -Y (= game +z). 180 turns it to face game -z.
+# ---------------------------------------------------------------- scanned furniture instead of the block models
+# (Poly Haven, CC0; each one is fitted onto the block it replaces, so plates, album and figures still sit right)
+for key, model, yaw in (("sofa", "Sofa_01", 0), ("armchair", "modern_arm_chair_01", 0), ("coffee", "modern_coffee_table_01", 0), ("table", "WoodenTable_01", 0),
+                        ("chair", "painted_wooden_chair_01", 0), ("nightstand", "painted_wooden_nightstand", 0), ("pendant", "modern_ceiling_lamp_01", 0),
+                        ("flyerbox", "cardboard_box_01", 0)):
+    L[key] = scan(model, LIB, like=L[key], yaw=yaw)
+X = {k: scan(m, LIB, **kw) for k, m, kw in (
+    ("sideboard", "modern_wooden_cabinet", {}), ("plant_big", "potted_plant_02", {"height": 0.75}), ("plant_small", "potted_plant_04", {"height": 0.22}),
+    ("plant_landing", "potted_plant_01", {"height": 0.8}), ("frame_a", "hanging_picture_frame_02", {"wall": True, "height": 0.5}),
+    ("frame_b", "hanging_picture_frame_03", {"wall": True, "height": 0.6}), ("clock", "wall_clock", {"wall": True, "height": 0.3}),
+    ("books", "decorative_book_set_01", {"height": 0.24}), ("alarm", "alarm_clock_01", {"height": 0.13}))}
+def top(o): return max(v.co.z for v in o.data.vertices)
+
 place(L["table"], PG, 6.5, 5.8); place(L["pendant"], PG, 6.5, 5.8, y=1.82)
 place(L["chair"], PG, 6.5, 5.12, 0, name="DiningChair_Layla"); place(L["chair"], PG, 6.5, 6.48, 180, name="DiningChair_Lisa"); place(L["chair"], PG, 7.52, 5.8, 90, name="DiningChair_Peter")
 for nm, x, z in (("Layla", 6.5, 5.52), ("Lisa", 6.5, 6.08), ("Peter", 7.0, 5.8)): place(L["plate"], PG, x, z, y=0.75, name="Plate_" + nm)
@@ -175,11 +188,24 @@ place(L["wardrobe"], PU, 5.42, 6.8, 90, UP); place(L["pendant"], PU, 4.6, 4.0, 0
 place(L["basin"], PU, 3.1, 0.3, 0, UP); place(L["mirror"], PU, 3.1, 0.13, 0, UP + 1.6); place(L["cup"], PU, 3.3, 0.22, 0, UP + 0.9); place(L["toothbrush"], PU, 3.3, 0.2, 0, UP + 0.905)
 place(L["bath"], PU, 2.3, 2.5, 0, UP); place(L["toilet"], PU, 4.6, 0.4, 0, UP)
 
+# dressing: things a lived-in house has (only when the scans are downloaded)
+if X["sideboard"]:
+    place(X["sideboard"], PG, 4.6, 3.94 - (max(v.co.y for v in X["sideboard"].data.vertices)), 180)
+    if X["books"]: place(X["books"], PG, 4.25, 3.72, 180, top(X["sideboard"]))
+    if X["plant_small"]: place(X["plant_small"], PG, 5.0, 3.72, 0, top(X["sideboard"]))
+if X["frame_a"]: place(X["frame_a"], PG, 4.6, 3.935, 180, 1.55)
+if X["frame_b"]: place(X["frame_b"], PG, 9.935, 1.5, -90, 1.55)
+if X["clock"]: place(X["clock"], PG, 8.6, 4.065, 0, 2.0)
+if X["plant_big"]: place(X["plant_big"], PG, 9.55, 3.6, 40)
+if X["plant_landing"]: place(X["plant_landing"], PU, 9.6, 4.0, 0, UP)
+if X["alarm"]: place(X["alarm"], PU, 9.7, 5.45, -90 + 25, UP + top(L["nightstand"]))
+place(L["flyer"], PG, 2.68, 3.3, 100, top(L["flyerbox"]) + 0.002, name="Flyer_OnBox")
+
 # closed cupboard under the stairs (trapkast)
 House = bpy.data.collections["House_Ground"]
 bm = bmesh.new()
-pts = [(7.4, 0.0), (3.8, 0.0), (3.8, UP - 0.26)]
-vs = [bm.verts.new((x, -z, y)) for x in (0.12, 1.19) for z, y in pts]
+pts = [(1.2, 0.0), (4.2, 0.0), (4.2, UP - 0.26)]   # under the staircase: foot at z 1.2, high end at z 4.2
+vs = [bm.verts.new((x, -z, y)) for x in (0.12, 1.14) for z, y in pts]
 bm.faces.new(vs[0:3]); bm.faces.new(vs[3:6][::-1])
 for i in range(3): bm.faces.new((vs[i], vs[(i + 1) % 3], vs[3 + (i + 1) % 3], vs[3 + i]))
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)

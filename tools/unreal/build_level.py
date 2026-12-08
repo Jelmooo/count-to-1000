@@ -130,6 +130,67 @@ def surface_material(m, v, set_id, mode, bump, keep, meta):
     mel.connect_material_property(a, "R", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
     mel.recompile_material(m); return True
 
+def scan_material(m, v):
+    """Material of a scanned model: its own colour, normal and AO/roughness/metal maps on the mesh's own UVs."""
+    mel = unreal.MaterialEditingLibrary; maps = v["maps"]
+    def tex(kind):
+        src = maps.get(kind)
+        if not src or not os.path.exists(src): return None
+        name = "T_" + os.path.splitext(os.path.basename(src))[0]; path = TEXDEST + "/" + name
+        if not unreal.EditorAssetLibrary.does_asset_exist(path):
+            t = unreal.AssetImportTask()
+            t.set_editor_property("filename", src); t.set_editor_property("destination_path", TEXDEST); t.set_editor_property("destination_name", name)
+            t.set_editor_property("automated", True); t.set_editor_property("replace_existing", True); t.set_editor_property("save", False)
+            unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+        a = unreal.load_asset(path)
+        if a and kind != "diff":
+            a.set_editor_property("srgb", False)
+            a.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP if kind == "nor" else unreal.TextureCompressionSettings.TC_MASKS)
+            if kind == "nor" and "_gl_" in os.path.basename(src).lower(): a.set_editor_property("flip_green_channel", True)
+            unreal.EditorAssetLibrary.save_loaded_asset(a)
+        return a
+    diff = tex("diff")
+    if not diff: return False
+    mel.delete_all_material_expressions(m)
+    def sample(t, y, kind):
+        n = mel.create_material_expression(m, unreal.MaterialExpressionTextureSample, -500, y)
+        n.set_editor_property("texture", t); n.set_editor_property("sampler_type", kind); return n
+    mel.connect_material_property(sample(diff, 0, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR), "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    nor, arm, rough, metal = tex("nor"), tex("arm"), tex("rough"), tex("metal")
+    if nor: mel.connect_material_property(sample(nor, 300, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL), "RGB", unreal.MaterialProperty.MP_NORMAL)
+    if arm:
+        a = sample(arm, 600, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+        mel.connect_material_property(a, "R", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION); mel.connect_material_property(a, "G", unreal.MaterialProperty.MP_ROUGHNESS)
+        mel.connect_material_property(a, "B", unreal.MaterialProperty.MP_METALLIC)
+    else:
+        if rough: mel.connect_material_property(sample(rough, 600, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS), "R", unreal.MaterialProperty.MP_ROUGHNESS)
+        if metal: mel.connect_material_property(sample(metal, 900, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS), "R", unreal.MaterialProperty.MP_METALLIC)
+    if v.get("alpha", 1) < 1 or "plant" in m.get_name().lower():
+        m.set_editor_property("two_sided", True)
+    mel.recompile_material(m); return True
+
+def attach_scan_materials(meshes, man):
+    """The FBX import leaves slots of scanned models on the default grid material (it will not make materials whose
+    textures it was told not to import), so make those materials here and put them on the slots by name."""
+    eal = unreal.EditorAssetLibrary; at = unreal.AssetToolsHelpers.get_asset_tools(); made = 0; seen = set()
+    for sm in meshes.values():
+        mats = list(sm.get_editor_property("static_materials")); changed = False
+        for i, s in enumerate(mats):
+            nm = str(s.get_editor_property("imported_material_slot_name"))
+            if nm in ("None", ""): nm = str(s.get_editor_property("material_slot_name"))
+            v = man["materials"].get(nm)
+            if not v or not v.get("maps"): continue
+            path = DEST + "/" + nm
+            m = unreal.load_asset(path) if eal.does_asset_exist(path) else at.create_asset(nm, DEST, unreal.Material, unreal.MaterialFactoryNew())
+            if nm not in seen:
+                seen.add(nm)
+                try:
+                    if scan_material(m, v): eal.save_loaded_asset(m); made += 1
+                except Exception: log("scan material failed", nm, traceback.format_exc())
+            s.set_editor_property("material_interface", m); mats[i] = s; changed = True
+        if changed: sm.set_editor_property("static_materials", mats); eal.save_loaded_asset(sm)
+    log("scan materials", made)
+
 def main():
     open(LOG, "w").close(); log("start", unreal.SystemLibrary.get_engine_version())
     man = json.load(open(os.path.join(EXP, "manifest.json")))
@@ -151,7 +212,9 @@ def main():
         bs = sm.get_editor_property("body_setup")
         if bs: bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
 
-    fixed = textured = 0
+    try: attach_scan_materials(meshes, man)
+    except Exception: log("attach failed", traceback.format_exc())
+    fixed = textured = scanned = 0
     try: texmeta = json.load(open(os.path.join(TEXDIR, "textures.json")))
     except Exception: texmeta = {}; log("no textures.json, plain colours only")
     for path in ([] if FAST else eal.list_assets(DEST, recursive=True)):
@@ -160,12 +223,13 @@ def main():
             nm = a.get_name(); v = man["materials"][nm]
             try:
                 done = False
-                if nm in SURFACES and SURFACES[nm][0] in texmeta:
+                if v.get("maps"): done = scan_material(a, v); scanned += 1 if done else 0
+                elif nm in SURFACES and SURFACES[nm][0] in texmeta:
                     done = surface_material(a, v, *SURFACES[nm], texmeta[SURFACES[nm][0]]); textured += 1 if done else 0
                 if not done: fix_material(a, v)
                 fixed += 1
             except Exception: log("material failed", nm, traceback.format_exc())
-    log("materials", fixed, "textured", textured)
+    log("materials", fixed, "textured", textured, "scanned", scanned)
 
     # first-person character from the template: narrow enough for the doors, calm walking pace, no jumping about
     try:
@@ -189,16 +253,16 @@ def main():
 
     def comp(actor, cls): return actor.get_component_by_class(cls)
     sun = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 3000), unreal.Rotator(0, -38, 115)); sun.set_actor_label("Sun")
-    c = comp(sun, unreal.DirectionalLightComponent); c.set_editor_property("intensity", 20.0)   # soft, overcast-ish day so inside and outside sit in one exposure range; c.set_editor_property("light_color", unreal.Color(255, 240, 222, 255))
+    c = comp(sun, unreal.DirectionalLightComponent); c.set_editor_property("intensity", 35.0); c.set_editor_property("light_color", unreal.Color(255, 226, 190, 255))   # soft, overcast-ish day so inside and outside sit in one exposure range; c.set_editor_property("light_color", unreal.Color(255, 240, 222, 255))
     c.set_editor_property("atmosphere_sun_light", True); c.set_mobility(unreal.ComponentMobility.MOVABLE)
     sky = eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 3000)); sky.set_actor_label("SkyLight")
-    c = comp(sky, unreal.SkyLightComponent); c.set_editor_property("real_time_capture", True); c.set_editor_property("intensity", 2.5); c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    c = comp(sky, unreal.SkyLightComponent); c.set_editor_property("real_time_capture", True); c.set_editor_property("intensity", 2.0); c.set_editor_property("light_color", unreal.Color(255, 226, 200, 255))   # takes the blue out of the sky fill indoors; c.set_mobility(unreal.ComponentMobility.MOVABLE)
     eas.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0)).set_actor_label("SkyAtmosphere")
     fog = eas.spawn_actor_from_class(unreal.ExponentialHeightFog, unreal.Vector(0, 0, 0)); fog.set_actor_label("Fog")
     comp(fog, unreal.ExponentialHeightFogComponent).set_editor_property("fog_density", 0.012)
     try: eas.spawn_actor_from_class(unreal.VolumetricCloud, unreal.Vector(0, 0, 0)).set_actor_label("Clouds")
     except Exception: pass
-    lights = [(l["name"], ue(l["loc"]), 22.0) for l in man["lamps"] if l["kind"] != "street"]   # daytime: street lamps stay off
+    lights = [(l["name"], ue(l["loc"]), 34.0) for l in man["lamps"] if l["kind"] != "street"]   # daytime: street lamps stay off
     # rooms that have no lamp model yet get a plain ceiling light (game x, z in metres)
     for name, x, z, up in (("Hall", 1.5, 4.0, 0), ("Living", 6.5, 2.0, 0), ("Bath", 3.25, 1.5, 1), ("Layla", 7.5, 1.5, 1), ("Study", 3.1, 6.5, 1), ("Master", 7.5, 6.5, 1)):
         lights.append(("Ceiling_" + name, unreal.Vector(x * 100, z * 100, (280 if up else 0) + 225), 12.0))
@@ -211,7 +275,7 @@ def main():
     pp = eas.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0, 0, 0)); pp.set_actor_label("PostProcess")
     pp.set_editor_property("unbound", True); s = pp.get_editor_property("settings")
     for k, v in (("override_auto_exposure_min_brightness", True), ("auto_exposure_min_brightness", 1.0), ("override_auto_exposure_max_brightness", True), ("auto_exposure_max_brightness", 6.0),
-                 ("override_white_temp", True), ("white_temp", 8200.0), ("override_film_grain_intensity", True), ("film_grain_intensity", 0.2),
+                 ("override_white_temp", True), ("white_temp", 7000.0), ("override_color_gain", True), ("color_gain", unreal.Vector4(1.16, 1.0, 0.80, 1.0)), ("override_film_grain_intensity", True), ("film_grain_intensity", 0.2),
                  ("override_ambient_occlusion_intensity", True), ("ambient_occlusion_intensity", 0.7), ("override_vignette_intensity", True), ("vignette_intensity", 0.5), ("override_bloom_intensity", True), ("bloom_intensity", 0.4)):
         try: s.set_editor_property(k, v)
         except Exception: log("pp skip", k)
