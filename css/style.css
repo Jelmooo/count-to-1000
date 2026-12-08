@@ -1,0 +1,76 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #e8e4dc;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#grade, #vignette, #fade { position: fixed; inset: 0; pointer-events: none; }
+#grade { mix-blend-mode: soft-light; background: #5f7fa8; opacity: 0; transition: opacity 3s, background 3s; }
+#vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.78) 100%);
+  opacity: .8; transition: opacity 2.5s; }
+#fade { background: #000; opacity: 1; z-index: 20; }
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#crosshair { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px;
+  border-radius: 50%; background: rgba(255,255,255,.45); }
+#prompt { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); font-size: 17px;
+  letter-spacing: .04em; text-shadow: 0 1px 4px #000; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+#prompt.on { opacity: 1; }
+#prompt b { display: inline-block; border: 1px solid rgba(255,255,255,.7); border-radius: 4px;
+  padding: 0 7px; margin-right: 8px; font: 600 14px/22px system-ui, sans-serif; }
+#objective { position: absolute; left: 28px; top: 24px; font: 14px system-ui, sans-serif; letter-spacing: .05em;
+  color: rgba(232,228,220,.7); text-shadow: 0 1px 3px #000; transition: opacity .6s; }
+#clock { position: absolute; right: 36px; top: 28px; font: 600 30px/1 ui-monospace, Menlo, monospace;
+  color: #d9c9a0; text-shadow: 0 0 10px rgba(217,201,160,.4); display: none; }
+#toast { position: absolute; right: 28px; bottom: 120px; max-width: 340px; padding: 10px 16px;
+  background: rgba(20,22,26,.78); border-left: 2px solid #b9b2a2; font-style: italic; font-size: 15px;
+  opacity: 0; transform: translateX(12px); transition: opacity .5s, transform .5s; }
+#toast.on { opacity: 1; transform: none; }
+#toast small { display: block; font: 11px system-ui, sans-serif; font-style: normal; letter-spacing: .14em;
+  text-transform: uppercase; opacity: .6; margin-bottom: 3px; }
+#subtitle { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: min(820px, 86vw);
+  text-align: center; font-size: clamp(17px, 2vw, 23px); line-height: 1.4; text-shadow: 0 1px 6px #000, 0 0 2px #000;
+  opacity: 0; transition: opacity .25s; }
+#subtitle.on { opacity: 1; }
+#subtitle .who { display: block; font: 600 12px system-ui, sans-serif; letter-spacing: .16em;
+  text-transform: uppercase; opacity: .65; margin-bottom: 4px; }
+#subtitle.inner .txt { font-style: italic; }
+#subtitle.inner .who { display: none; }
+#card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 25; pointer-events: none; opacity: 0; transition: opacity 1.2s; text-align: center; }
+#card.on { opacity: 1; }
+#card-title { font-size: clamp(26px, 4vw, 44px); letter-spacing: .12em; }
+#card-sub { margin-top: 14px; font-size: 16px; letter-spacing: .1em; opacity: .65; font-style: italic; }
+#choices { position: fixed; left: 50%; bottom: 20%; transform: translateX(-50%); z-index: 15; display: none;
+  flex-direction: column; gap: 10px; width: min(640px, 86vw); }
+#choices.on { display: flex; }
+#choices button { font: inherit; font-size: 18px; color: #e8e4dc; text-align: left; padding: 12px 18px;
+  background: rgba(16,18,22,.82); border: 1px solid rgba(232,228,220,.3); cursor: pointer; }
+#choices button:hover { border-color: #e8e4dc; background: rgba(40,44,52,.9); }
+#choices button i { font: 600 13px system-ui, sans-serif; opacity: .55; margin-right: 12px; font-style: normal; }
+.panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.6deg); z-index: 16; display: none;
+  width: min(460px, 84vw); padding: 30px 38px; background: #ece5d3; color: #23262b;
+  box-shadow: 0 18px 60px rgba(0,0,0,.7); }
+.panel.on { display: block; }
+.panel .hint { font: 11px system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .5; margin: 18px 0 0; }
+#notebook h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; border-bottom: 1px solid #23262b55; padding-bottom: 8px; }
+#notebook ol { margin: 0; padding-left: 22px; font-style: italic; font-size: 17px; line-height: 1.5; }
+#notebook li { margin-bottom: 6px; transition: color 1.2s; }
+#notebook li.struck { text-decoration: line-through; color: #23262b66; }
+#notebook li em { display: block; font-style: normal; text-decoration: none; color: #7a3b22; font-size: 15px; }
+#letter { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.5; transform: translate(-50%, -50%) rotate(.8deg); background: #f4f3ef; }
+#letter .lab { font-size: 11px; letter-spacing: .18em; opacity: .6; margin: 0 0 14px; }
+#letter h3 { margin: 0 0 12px; font-size: 17px; }
+#letter .big { font-size: 20px; font-weight: 700; margin: 18px 0; }
+#pause { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.6); text-align: center; font-size: 26px; letter-spacing: .1em; cursor: pointer; }
+#pause.on { display: flex; }
+#pause span { font-size: 14px; opacity: .6; }
+#title { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
+  background: #07080a; text-align: center; transition: opacity 1.5s; }
+#title.off { opacity: 0; pointer-events: none; }
+#title h1 { font-weight: normal; font-size: clamp(34px, 6vw, 64px); letter-spacing: .14em; margin: 0 0 10px; }
+#title .tag { opacity: .6; font-style: italic; margin: 0 0 40px; }
+#title button { font: inherit; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: #e8e4dc;
+  background: none; border: 1px solid rgba(232,228,220,.5); padding: 12px 44px; cursor: pointer; }
+#title button:hover { background: rgba(232,228,220,.1); }
+#title button:disabled { opacity: .4; cursor: default; }
+#title .keys, #title .chapters, #title .opt { font: 12px system-ui, sans-serif; letter-spacing: .08em; opacity: .5; margin-top: 30px; display: block; }
+#title .chapters a { margin: 0 6px; cursor: pointer; text-decoration: underline; }
+#title .chapters a:hover { opacity: 1; color: #fff; }

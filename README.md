@@ -1,0 +1,43 @@
+# Count to a Thousand
+
+A short first-person psychological thriller for the browser (about twenty minutes). You play Esther. Your daughter
+disappeared at five and came home at eight, and you are the only one who knows the child in your house is not her.
+
+Based on the Dutch short story *Tot duizend*. No jump scares, no monsters. Every line is voiced and subtitled.
+
+## Play
+
+It is a static site with no build step, but it has to be served over HTTP (ES modules do not load from `file://`):
+
+```sh
+python3 -m http.server 8000     # or: npx serve
+# then open http://localhost:8000
+```
+
+Desktop browser, keyboard and mouse. WASD to move, mouse to look, **E** to interact, **Tab** for the notebook, **Esc** to pause.
+The title screen has chapter links for jumping around.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `data/script.json` | Every spoken line. Single source of truth for subtitles and voice files. |
+| `js/story.js` | The game itself: one async function per chapter, read top to bottom. |
+| `js/world.js` | The house, market, car and office, built from primitives. |
+| `js/engine.js` | First-person controller, collision, interaction. |
+| `js/audio.js` | Voice playback and all sound effects (synthesised, no sample files). |
+| `js/ui.js` | Fades, cards, choices, notebook, colour grading. |
+| `audio/vo/*.mp3` | One file per line id. |
+| `tools/generate_voices.py` | Re-renders the voice files after a script change. |
+| `docs/DESIGN.md` | Design notes: what follows the concept, what deviates and why, known weaknesses. |
+| `docs/SCRIPT.md` | The script in reading order. |
+
+## Voices
+
+The voice files are rendered offline with [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0), no API key needed.
+To replace a voice with a real actor, drop a recording at `audio/vo/<line id>.mp3`. If a file is missing the game falls back
+to the browser's speech synthesis.
+
+Test aids: `?auto=1` runs the whole story without input or waiting, `?speed=6` fast-forwards real play.
+
+Three.js (MIT) is vendored in `vendor/`.
