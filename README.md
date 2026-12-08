@@ -46,5 +46,16 @@ Three.js (MIT) is vendored in `vendor/`.
 
 `tools/blender/` builds the whole asset set procedurally in Blender 5.x (metres, Z up). Load `ctt_lib.py` into a text
 datablock named `ctt_lib`, then run in order: `build_house.py`, `build_props.py`, `build_market.py`, `export_all.py`.
-The export writes one FBX per prop (`SM_*`), plus the assembled `House.fbx` and `Market.fbx`. The layout matches the
+The export writes one FBX per prop (`SM_*`), plus assembled groups, doors and a `manifest.json` for `tools/unreal/build_level.py`. The layout matches the
 browser prototype: game `(x, z, height)` is Blender `(x, -z, height)`; the market sits 60 m to the side of the house.
+
+## Unreal level
+
+`tools/unreal/build_level.py` runs inside Unreal Editor 5.5 (Python plugin enabled) and turns the Blender export into one
+walkable level, `/Game/CTT/Maps/L_World`: house at the origin, market 60 m to the side, first-person character from
+the engine's First Person template (narrowed so it fits the doors), daylight, a lamp in every room.
+
+    UnrealEditor.exe CountToAThousand.uproject -ExecutePythonScript="tools/unreal/build_level.py"
+
+Set `CTT_FAST=1` to skip the import and only rebuild the level. The script writes a log and reference captures next to
+the project. Paths at the top of the script point at `Documents\CountToAThousand`.
